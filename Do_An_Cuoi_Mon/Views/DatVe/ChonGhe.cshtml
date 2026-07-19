@@ -1,0 +1,171 @@
+﻿@model List<Do_An_Cuoi_Mon.Models.Ghe>
+@{
+    ViewData["Title"] = "Chọn ghế";
+    var lichChieu = ViewBag.LichChieu as Do_An_Cuoi_Mon.Models.LichChieu;
+
+    // Lấy danh sách ghế đã đặt, nếu null thì tạo list rỗng để tránh lỗi
+    var gheDaDatList = ViewBag.GheDaDat as List<string> ?? new List<string>();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Chi_Tiet_Phim.css">
+    <style>
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(18, 1fr);
+            gap: 5px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .seat {
+            width: 35px;
+            height: 35px;
+            background: #3498db;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+            .seat.vip {
+                background: #f39c12;
+            }
+
+            .seat.couple {
+                background: #e74c3c;                
+               
+            }
+
+            .seat.selected {
+                background: #2ecc71;
+                border: 2px solid #fff;
+            }
+
+            /* Style đặc biệt cho ghế đã bán */
+            .seat.reserved {
+                background: #555 !important;
+                color: #888;
+                cursor: not-allowed;
+                border: 1px solid #444;
+                opacity: 0.6;
+            }
+
+                .seat.reserved:hover {
+                    transform: none;
+                    box-shadow: none;
+                }
+    </style>
+}
+
+<div class="container mt-5 text-white" style="padding-bottom: 100px;">
+    <h2 class="text-center mb-4">MÀN HÌNH</h2>
+
+    <!-- Chú thích -->
+    <div class="d-flex justify-content-center gap-3 mb-4">
+        <div class="d-flex align-items-center"><div class="seat me-2" style="cursor: default"></div> Thường</div>
+        <div class="d-flex align-items-center"><div class="seat vip me-2" style="cursor: default"></div> VIP</div>
+        <div class="d-flex align-items-center">
+            <div class="seat couple me-2" style="cursor: default"></div> Ghế đôi
+        </div>
+        <div class="d-flex align-items-center"><div class="seat reserved me-2" style="cursor: default"></div> Đã bán</div>
+        <div class="d-flex align-items-center"><div class="seat selected me-2" style="cursor: default"></div> Đang chọn</div>
+    </div>
+
+    <!-- Sơ đồ ghế -->
+    <div class="seat-grid">
+        @if (Model != null)
+        {
+            foreach (var ghe in Model)
+            {
+                var cssClass = "seat";
+                if (ghe.LoaiGhe == 2) { cssClass += " vip"; }
+                else if (ghe.LoaiGhe == 3) { cssClass += " couple"; }
+
+                // Kiểm tra xem ghế này có nằm trong danh sách đã đặt không
+                if (gheDaDatList.Contains(ghe.TenGhe))
+                {
+                    cssClass += " reserved";
+                }
+
+                <div class="@cssClass"
+                     data-id="@ghe.Id"
+                     data-name="@ghe.TenGhe"
+                     data-price="@(ghe.LoaiGhe == 2 ? lichChieu.GiaVeCoBan + 20000 : lichChieu.GiaVeCoBan)"
+                     onclick="selectSeat(this)">
+                    @ghe.TenGhe
+                </div>
+            }
+        }
+    </div>
+
+    <!-- Thanh thanh toán -->
+    <div class="fixed-bottom bg-dark p-3 text-white border-top border-secondary">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                @if (lichChieu != null)
+                {
+                    <h5 class="m-0">@lichChieu.Phim.TenPhim</h5>
+                    <small class="text-muted">@lichChieu.PhongChieu.TenPhong - @lichChieu.GioChieu.ToString(@"hh\:mm") - @lichChieu.NgayChieu.ToString("dd/MM")</small>
+                }
+            </div>
+            <div>
+                <span>Ghế: <b id="selected-seats-display" class="text-warning">...</b></span>
+                <span class="mx-3">|</span>
+                <span>Tổng tiền: <b id="total-price" class="text-danger" style="font-size: 18px;">0 đ</b></span>
+            </div>
+            <button class="btn btn-danger font-weight-bold px-4" onclick="bookTicket()">Thanh Toán</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let selectedSeats = [];
+        let totalPrice = 0;
+
+        function selectSeat(el) {
+            // 1. Chặn click nếu ghế có class 'reserved'
+            if ($(el).hasClass('reserved')) {
+                alert('Ghế này đã được bán! Vui lòng chọn ghế khác.');
+                return;
+            }
+
+            // 2. Xử lý chọn/bỏ chọn
+            $(el).toggleClass('selected');
+
+            let name = $(el).data('name');
+            let price = parseFloat($(el).data('price'));
+
+            if ($(el).hasClass('selected')) {
+                selectedSeats.push(name);
+                totalPrice += price;
+            } else {
+                selectedSeats = selectedSeats.filter(s => s !== name);
+                totalPrice -= price;
+            }
+
+            // 3. Cập nhật giao diện
+            $('#selected-seats-display').text(selectedSeats.length > 0 ? selectedSeats.join(', ') : '...');
+            $('#total-price').text(totalPrice.toLocaleString('vi-VN') + ' đ');
+        }
+
+        function bookTicket() {
+            if (selectedSeats.length === 0) {
+                alert('Vui lòng chọn ít nhất 1 ghế!');
+                return;
+            }
+
+            var lichChieuId = @(lichChieu?.Id ?? 0);
+            var strGhe = selectedSeats.join(',');
+
+            // Chuyển sang trang Thanh toán
+            var url = '/DatVe/ThanhToan?lichChieuId=' + lichChieuId + '&danhSachGhe=' + strGhe + '&tongTien=' + totalPrice;
+            window.location.href = url;
+        }
+    </script>
+}

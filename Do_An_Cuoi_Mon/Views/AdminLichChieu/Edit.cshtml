@@ -1,0 +1,55 @@
+﻿@Html.ValidationSummary(false, "", new { @class = "alert alert-danger text-center" })
+
+@model LichChieu
+
+@{
+    ViewData["Title"] = "Chỉnh sửa lịch chiếu";
+}
+
+<div class="container">
+    <h4 class="text-warning mb-4">✏️ CHỈNH SỬA SUẤT CHIẾU</h4>
+
+    <form asp-action="Edit" method="post">
+        <!-- ID ẨN BẮT BUỘC -->
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Phim</label>
+            <select asp-for="PhimId"
+                    class="form-select"
+                    asp-items="@(new SelectList(ViewBag.Phim,"Id","TenPhim"))">
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phòng chiếu</label>
+            <select asp-for="PhongId"
+                    class="form-select"
+                    asp-items="@(new SelectList(ViewBag.Phong,"Id","TenPhong"))">
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Ngày chiếu</label>
+            <input asp-for="NgayChieu" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Giờ chiếu</label>
+            <input asp-for="GioChieu" type="time" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Giá vé</label>
+            <input asp-for="GiaVeCoBan" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-warning">
+            💾 Cập nhật
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary ms-2">
+            ⬅ Quay lại
+        </a>
+    </form>
+</div>

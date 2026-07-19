@@ -1,0 +1,279 @@
+﻿
+<style>
+    /* Card */
+    .register-card {
+        background: linear-gradient(180deg, #0b1120, #020617);
+        color: #fff;
+        border-radius: 18px;
+        box-shadow: 0 20px 40px rgba(0,0,0,.5);
+    }
+
+    /* Input */
+    .input-dark {
+        background: #020617;
+        border: 1px solid #1e293b;
+        color: #fff;
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+        .input-dark::placeholder {
+            color: #64748b;
+        }
+
+        .input-dark:focus {
+            background: #020617;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,.25);
+            color: #fff;
+        }
+
+    /* Error text */
+    .error-text {
+        color: #f87171;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    /* Gradient text */
+    .text-gradient {
+        background: linear-gradient(90deg, #6366f1, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Gradient button */
+    .btn-gradient {
+        background: linear-gradient(90deg, #6366f1, #22d3ee);
+        color: #fff;
+        font-weight: 600;
+        border: none;
+        padding: 12px;
+        border-radius: 12px;
+        transition: all .3s ease;
+    }
+
+        .btn-gradient:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(99,102,241,.4);
+        }
+
+    /* Link */
+    .link-gradient {
+        color: #22d3ee;
+        text-decoration: none;
+    }
+
+        .link-gradient:hover {
+            text-decoration: underline;
+        }
+
+    /* Modal animation */
+    .modal.fade .modal-dialog {
+        transform: scale(.95);
+        transition: all .3s ease;
+    }
+
+    .modal.show .modal-dialog {
+        transform: scale(1);
+    }
+
+    /* Icon trong label */
+    .form-label i {
+        color: #94a3b8;
+        margin-right: 6px;
+    }
+
+    /* Toggle password */
+    .toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 38px;
+        cursor: pointer;
+        color: #94a3b8;
+        transition: .2s;
+    }
+
+        .toggle-password:hover {
+            color: #22d3ee;
+        }
+
+
+</style>
+
+
+<div class="modal fade" id="modalDangKy" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content register-card">
+
+            <!-- Header -->
+            <div class="modal-header border-0">
+                <h4 class="fw-bold text-gradient">
+                    <i class="bi bi-person-plus me-2"></i>Tạo tài khoản
+                </h4>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <form id="formDangKy">
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                <i class="bi bi-person"></i>Họ
+                            </label>
+
+                            <input class="form-control input-dark" id="ho" name="Ho" placeholder="Nguyễn">
+                            <div id="errHo" class="error-text"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                <i class="bi bi-person-badge"></i>Tên
+                            </label>
+                            <input class="form-control input-dark" id="ten" name="Ten" placeholder="Văn A">
+                            <div id="errTen" class="error-text"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="form-label">
+                            <i class="bi bi-envelope"></i>Email
+                        </label>
+                        <input class="form-control input-dark" id="emailDK" name="Email" placeholder="example@email.com">
+                        <div id="errEmailDK" class="error-text"></div>
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="form-label">
+                            <i class="bi bi-telephone"></i>Số điện thoại
+                        </label>
+                        <input class="form-control input-dark" id="sdt" name="SoDienThoai" placeholder="0123456789">
+                        <div id="errSDT" class="error-text"></div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6 position-relative">
+                            <label class="form-label">
+                                <i class="bi bi-lock"></i>Mật khẩu
+                            </label>
+
+                            <input type="password"
+                                   class="form-control input-dark pe-5"
+                                   id="mkDK"
+                                   name="MatKhau">
+
+                            <span class="toggle-password" onclick="togglePassword('mkDK', this)">
+                                <i class="bi bi-eye"></i>
+                            </span>
+
+                            <div id="errMKDK" class="error-text"></div>
+                        </div>
+
+
+                        <div class="col-md-6 position-relative">
+                            <label class="form-label">
+                                <i class="bi bi-shield-lock"></i>Xác nhận mật khẩu
+                            </label>
+
+                            <input type="password"
+                                   class="form-control input-dark pe-5"
+                                   id="xnDK">
+
+                            <span class="toggle-password" onclick="togglePassword('xnDK', this)">
+                                <i class="bi bi-eye"></i>
+                            </span>
+
+                            <div id="errXNDK" class="error-text"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="text-center mt-4 small">
+                        Đã có tài khoản?
+                        <a href="#" class="link-gradient" onclick="switchToDangNhap()">Đăng nhập</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient w-100 mt-4">
+                        <i class="bi bi-person-check me-1"></i>Đăng ký ngay
+                    </button>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function isEmail(email) {
+    return /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(email);
+}
+
+document.getElementById("formDangKy").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let ho = document.getElementById("ho").value.trim();
+    let ten = document.getElementById("ten").value.trim();
+    let email = document.getElementById("emailDK").value.trim();
+    let sdtValue = document.getElementById("sdt").value.trim();
+    let mk = document.getElementById("mkDK").value.trim();
+    let xn = document.getElementById("xnDK").value.trim();
+
+    // Xóa lỗi cũ
+    ["errHo","errTen","errEmailDK","errSDT","errMKDK","errXNDK"].forEach(id => document.getElementById(id).innerText = "");
+
+    let ok = true;
+
+    if(ho===""){ document.getElementById("errHo").innerText="Vui lòng nhập họ"; ok=false; }
+    if(ten===""){ document.getElementById("errTen").innerText="Vui lòng nhập tên"; ok=false; }
+    if(!isEmail(email)){ document.getElementById("errEmailDK").innerText="Email không hợp lệ"; ok=false; }
+    if(!/^[0-9]{9,11}$/.test(sdtValue)){ document.getElementById("errSDT").innerText="Số điện thoại phải từ 9 đến 11 số"; ok=false; }
+    if(mk.length<6){ document.getElementById("errMKDK").innerText="Mật khẩu ít nhất 6 ký tự"; ok=false; }
+    if(mk!==xn){ document.getElementById("errXNDK").innerText="Mật khẩu không trùng khớp"; ok=false; }
+
+    if(!ok) return;
+
+    fetch("/TaiKhoanND/DangKy", {
+        method:"POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+            Ho: ho,
+            Ten: ten,
+            Email: email,
+            SoDienThoai: sdtValue,
+            MatKhau: mk
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            bootstrap.Modal.getInstance(document.getElementById('modalDangKy')).hide();
+            alert(data.message);
+            document.getElementById("formDangKy").reset();
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(err => console.error(err));
+});
+
+function switchToDangNhap() {
+    bootstrap.Modal.getInstance(document.getElementById('modalDangKy')).hide();
+    setTimeout(() => openDangNhap(), 300);
+}
+    function togglePassword(inputId, el) {
+        const input = document.getElementById(inputId);
+        const icon = el.querySelector("i");
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace("bi-eye", "bi-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.replace("bi-eye-slash", "bi-eye");
+        }
+    }
+</script>

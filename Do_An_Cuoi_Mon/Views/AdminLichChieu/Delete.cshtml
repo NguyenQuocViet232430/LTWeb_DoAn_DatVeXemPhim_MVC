@@ -1,0 +1,118 @@
+﻿@model Do_An_Cuoi_Mon.Models.LichChieu
+
+@{
+    ViewData["Title"] = "Xóa lịch chiếu";
+}
+
+@section Styles {
+    <style>
+        .admin-container {
+            background-color: #0f171e;
+            color: #fff;
+            min-height: 800px;
+            padding: 60px 0;
+        }
+
+        .delete-card {
+            background-color: #1a2029;
+            border: 1px solid #e74c3c;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2);
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .warning-icon {
+            font-size: 60px;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .info-label {
+            color: #ccc;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #f39c12;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .btn-action {
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: 0.3s;
+            margin: 0 10px;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+        }
+
+            .btn-delete:hover {
+                background-color: #c0392b;
+                transform: scale(1.05);
+            }
+
+        .btn-cancel {
+            background-color: #333;
+            color: #ccc;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn-cancel:hover {
+                background-color: #444;
+                color: #fff;
+            }
+    </style>
+}
+
+<div class="admin-container">
+    <div class="container">
+        <div class="delete-card">
+            <i class="fas fa-exclamation-triangle warning-icon"></i>
+
+            <h3 class="text-white mb-4">Bạn có chắc chắn muốn xóa suất chiếu này?</h3>
+
+            <div class="row text-start">
+                <div class="col-md-12 text-center mb-3">
+                    <div class="info-label">Phim</div>
+                    <div class="info-value" style="font-size: 1.5em;">@Model.Phim?.TenPhim</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-label">Ngày chiếu</div>
+                    <div class="info-value text-white">@Model.NgayChieu.ToString("dd/MM/yyyy")</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-label">Giờ chiếu</div>
+                    <div class="info-value text-white">@Model.GioChieu.ToString(@"hh\:mm")</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-label">Phòng</div>
+                    <div class="info-value text-white">@Model.PhongChieu?.TenPhong</div>
+                </div>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-center mt-4">
+                    <a asp-action="Index" class="btn btn-action btn-cancel">Quay lại</a>
+                    <button type="submit" class="btn btn-action btn-delete">Xác nhận Xóa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+﻿@model Phim
+
+<div class="mb-3">
+    <label class="form-label">Tên phim</label>
+    <input asp-for="TenPhim" class="form-control" required />
+    <span asp-validation-for="TenPhim" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Thể loại</label>
+    <input asp-for="TheLoai" class="form-control" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Thời lượng (phút)</label>
+    <input asp-for="ThoiLuong" type="number" class="form-control" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Ngày khởi chiếu</label>
+    <input asp-for="NgayKhoiChieu" type="date" class="form-control" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Poster phim</label>
+    <input type="file"
+           name="posterFile"
+           class="form-control"
+           accept=".jpg,.png,.webp" />
+</div>
+
+<div class="form-check mb-3">
+    <input asp-for="TrangThai" class="form-check-input" />
+    <label class="form-check-label">Đang chiếu</label>
+</div>
+
+<!-- CÁC FIELD ẨN – BẮT BUỘC KHI DÙNG MODEL TRỰC TIẾP -->
+<input type="hidden" asp-for="MoTa" />
+<input type="hidden" asp-for="DaoDien" />
+<input type="hidden" asp-for="DienVien" />
+<input type="hidden" asp-for="QuocGia" />
+<input type="hidden" asp-for="TrailerURL" />
+<input type="hidden" asp-for="GioiHanDoTuoi" />
+<input type="hidden" asp-for="LoaiPhim" />
+<input type="hidden" asp-for="HinhAnh" />

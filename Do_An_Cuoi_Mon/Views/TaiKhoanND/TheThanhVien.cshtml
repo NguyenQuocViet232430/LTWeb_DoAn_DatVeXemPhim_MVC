@@ -1,0 +1,283 @@
+﻿@{
+    ViewData["Title"] = "Thẻ thành viên";
+}
+
+@{
+    // Lấy trạng thái từ Controller (mặc định là false nếu null)
+    bool daDangKy = (bool?)ViewBag.DaDangKyTheU22 ?? false;
+
+    // Thiết lập thuộc tính của thẻ <a>
+    // Nếu đã đăng ký: href là javascript:void(0) để không click được
+    // Nếu chưa đăng ký: href trỏ đến trang đăng ký
+    string linkHref = daDangKy
+        ? "javascript:void(0);"
+        : Url.Action("ThongTinCaNhan", "TaiKhoanND") + "#pills-card";
+
+    string buttonText = daDangKy ? "ĐÃ ĐĂNG KÝ" : "Đăng ký ngay";
+
+    // Đổi class để CSS đổi màu
+    string buttonClass = daDangKy ? "btn-registered-status" : "btn-register-now";
+}
+
+<div class="member-page">
+    <div class="container">
+        <h1 class="page-title">Thẻ thành viên U22</h1>
+
+        <a href="@linkHref" class="@buttonClass">
+            @buttonText
+        </a>
+
+        <div class="content-box">
+            <p><span class="emoji">🎬</span> <strong>THẺ U22 – THẺ CỦA TỤI MÌNH!</strong></p>
+            <p>Bạn 22 tuổi trở xuống? Bạn mê phim? Vậy thì thẻ U22 của Trung tâm Chiếu phim Quốc gia (NCC) là dành cho bạn rồi đó!</p>
+
+            <p><span class="emoji">💥</span> <strong>Có gì “xịn” trong thẻ U22?</strong></p>
+            <ul class="dashed">
+                [cite_start]
+                <li>Dành riêng cho tụi mình: Học sinh, sinh viên, hoặc người đang dưới 22 tuổi đều đăng ký được. [cite: 277]</li>
+                [cite_start]
+                <li>Cá nhân hóa cực chill: Thẻ gắn với thông tin của bạn, chỉ cần CMND/CCCD hoặc thẻ học sinh – sinh viên là xong. [cite: 278]</li>
+                <li>Thiết kế trẻ – chất – đậm chất điện ảnh <span class="emoji">🎞️</span></li>
+                [cite_start]
+                <li>Thẻ đăng ký mới là thẻ phi vật lý được tích hợp trên App/Web của NCC. [cite: 278]</li>
+                [cite_start]
+                <li>Đăng ký siêu dễ: Có thể đăng ký trực tiếp tại rạp hoặc online luôn nha! [cite: 279]</li>
+                [cite_start]
+                <li>Tham gia hội yêu phim: Có thẻ là có “vé” để hòa mình vào các hoạt động văn hóa – giải trí chất lượng cùng cộng đồng mê phim cực cool. [cite: 279]</li>
+            </ul>
+
+            <hr style="border-color: #444;">
+
+            <p>2. <span class="emoji">🎁</span> <strong>Thành viên U22 được gì?</strong></p>
+            <p>ƯU ĐÃI GIÁ VÉ SIÊU HỜI!</p>
+            <ul class="icon-list">
+                [cite_start]
+                <li><span class="emoji">🎟️</span> Chỉ 55.000đ/vé 2D [cite: 281]</li>
+                [cite_start]
+                <li><span class="emoji">👉</span> Áp dụng từ Thứ 2 đến Thứ 6 [cite: 281]</li>
+                [cite_start]
+                <li><span class="emoji">👉</span> Mỗi ngày mua được 1 vé giá ưu đãi [cite: 282]</li>
+                [cite_start]
+                <li><span class="emoji">👉</span> Chỉ áp dụng mua trực tiếp tại quầy, không dùng cho ghế đôi. [cite: 282]</li>
+                [cite_start]
+                <li><span class="emoji">👉</span> Nhớ mang theo thẻ U22 (bản cứng hoặc bản điện tử trên thiết bị di động) khi mua vé nha! [cite: 282]</li>
+            </ul>
+
+            <p>3. <span class="emoji">📝</span> <strong>Cách đăng ký thành viên U22 cực dễ</strong></p>
+
+            <p><span class="emoji" style="color: #3498db;">🔹</span> <strong>Đăng ký online:</strong></p>
+            <ul class="dashed" style="margin-bottom: 15px;">
+                [cite_start]
+                <li>Vào trang web/app Trung tâm đăng nhập hoặc đăng ký tài khoản mới. [cite: 284]</li>
+                [cite_start]
+                <li>Vào phần thẻ thành viên để đăng ký thẻ thành viên U22. [cite: 284]</li>
+                [cite_start]
+                <li>Sau đó đến quầy vé hoặc quầy thông tin để xác nhận và kích hoạt thẻ (nhớ mang theo CCCD hoặc thẻ HSSV còn hiệu lực nha). [cite: 285]</li>
+                [cite_start]
+                <li>Nhận và sử dụng thẻ ngay lập tức! [cite: 285]</li>
+            </ul>
+
+            <p><span class="emoji" style="color: #3498db;">🔹</span> <strong>Đăng ký trực tiếp tại rạp:</strong></p>
+            <ul class="dashed">
+                [cite_start]
+                <li>Mang theo CCCD hoặc thẻ HSSV còn hiệu lực. [cite: 286]</li>
+                [cite_start]
+                <li>Đến quầy vé/quầy thông tin đăng ký là xong. [cite: 286]</li>
+                [cite_start]
+                <li>Nhận và sử dụng thẻ ngay lập tức! [cite: 286]</li>
+            </ul>
+
+            <p>4. <span class="emoji" style="color: #2ecc71;">✅</span> <strong>Điều kiện làm thẻ U22</strong></p>
+            <ul class="dashed">
+                [cite_start]
+                <li>Nếu bạn là sinh viên/học sinh chưa có thẻ HSSV, dùng CCCD thay thế. [cite: 288]</li>
+                [cite_start]
+                <li>Nếu bạn chưa có thẻ học sinh/CCCD, phải có mặt tại rạp để xác nhận thông tin (dành cho người dưới 14 tuổi). [cite: 288]</li>
+            </ul>
+
+            <div class="note-box">
+                <p><span class="emoji" style="color: #f39c12;">⚠️</span> <strong>Lưu ý nè!</strong></p>
+                <ul class="dashed">
+                    [cite_start]
+                    <li>Các mem sở hữu thẻ U22 mới được hưởng ưu đãi. [cite: 289]</li>
+                    [cite_start]
+                    <li>Không áp dụng vào các ngày Lễ, Tết, suất chiếu sớm và suất chiếu đặc biệt. [cite: 290]</li>
+                </ul>
+                [cite_start]<p><span class="emoji">🎉</span> 20/10, 20/11, 31/10 (Halloween)... [cite: 290]</p>
+            </div>
+
+            <p class="mt-4"><span class="emoji">🎞️</span> <strong>Đã yêu phim – phải có thẻ U22!</strong></p>
+            [cite_start]<p>Rủ hội bạn thân đi làm thẻ ngay và “cày” phim thỏa thích với giá siêu hời nào! [cite: 291]</p>
+            [cite_start]<p><span class="emoji">👉</span> Inbox fanpage để làm liền tay nha! [cite: 291]</p>
+
+            <hr style="border-color: #444; margin: 30px 0;">
+
+            <h4>Các câu hỏi thường gặp</h4>
+            <dl class="faq-list">
+                <dt>1. <span class="emoji">👮</span> Ai có thể đăng ký thẻ U22?</dt>
+                [cite_start]
+                <dd><span class="emoji">👉</span> Tất cả các bạn từ 22 tuổi trở xuống. [cite: 292]</dd>
+
+                <dt>2. <span class="emoji">🆔</span> Không có thẻ học sinh/sinh viên thì có đăng ký được không?</dt>
+                <dd><span class="emoji">👉</span> Có chứ! [cite_start]Bạn có thể dùng CCCD (còn hạn) để đăng ký nha. [cite: 293]</dd>
+                [cite_start]
+                <dd><span class="emoji">📌</span> Với học sinh/sinh viên chưa có thẻ trường thì nhớ mang CCCD theo. [cite: 293]</dd>
+                [cite_start]
+                <dd><span class="emoji">📌</span> Trẻ em dưới 14y chưa có CCCD thì phải có mặt tại quầy để xác nhận là được. [cite: 294]</dd>
+
+                <dt>3. <span class="emoji">🧾</span> Làm thẻ U22 có mất phí không?</dt>
+                <dd><span class="emoji">👉</span> Miễn phí 100% luôn nha! [cite_start]Làm càng sớm, xem phim càng rẻ <span class="emoji">😎</span> [cite: 294]</dd>
+
+                <dt>4. <span class="emoji">📍</span> Đăng ký thẻ ở đâu?</dt>
+                [cite_start]
+                <dd><span class="emoji" style="color: #2ecc71;">✅</span> Online: Đăng ký trên web/app của NCC → đến rạp xác nhận là xong. [cite: 295]</dd>
+                [cite_start]
+                <dd><span class="emoji" style="color: #2ecc71;">✅</span> Tại rạp: Đến quầy vé hoặc quầy thông tin → đăng ký tại chỗ → nhận ưu đãi liền tay. [cite: 295]</dd>
+
+                <dt>5. <span class="emoji">📱</span> Có những loại thẻ U22 nào? Dùng thẻ online (phi vật lý) được không?</dt>
+                [cite_start]
+                <dd><span class="emoji">👉</span> Có thẻ cứng U22 và thẻ phi vật lí trên thiết bị di động. [cite: 297]</dd>
+
+                <dt>6. <span class="emoji">👭</span> Một người có thể dùng thẻ mua nhiều vé không?</dt>
+                <dd><span class="emoji">👉</span> Không nha! [cite_start]Mỗi thẻ chỉ mua được 1 vé/ngày, và chỉ áp dụng cho chính chủ thẻ. [cite: 299]</dd>
+            </dl>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .member-page {
+            background-color: #0f171e;
+            color: #e0e0e0;
+            padding: 50px 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* --- BUTTON STYLE: ĐĂNG KÝ NGAY (Màu Đỏ) --- */
+        .btn-register-now {
+            background-color: #e71a0f;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: block;
+            margin: 0 auto 40px;
+            width: fit-content;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .btn-register-now:hover {
+                background-color: #c0150c;
+                color: #fff;
+                transform: scale(1.05);
+                text-decoration: none;
+            }
+
+        /* --- BUTTON STYLE: ĐÃ ĐĂNG KÝ (Màu Xanh) --- */
+        .btn-registered-status {
+            background-color: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: block;
+            margin: 0 auto 40px;
+            width: fit-content;
+            text-decoration: none;
+            cursor: default; /* Không hiện ngón tay trỏ */
+            box-shadow: 0 0 10px rgba(39, 174, 96, 0.5);
+            transition: 0.3s;
+        }
+
+            .btn-registered-status:hover {
+                background-color: #27ae60; /* Giữ nguyên màu khi hover */
+                color: #fff;
+            }
+
+        /* --- Content Layout --- */
+        .content-box {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h4 {
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #f56a2c;
+            font-weight: bold;
+        }
+
+        /* --- Lists & Notes --- */
+        ul.dashed {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+            ul.dashed li::before {
+                content: "- ";
+                margin-right: 5px;
+            }
+
+        .note-box {
+            background-color: #1a2029;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            margin-top: 20px;
+        }
+
+        .emoji {
+            font-style: normal;
+            margin-right: 5px;
+        }
+
+        /* --- FAQ List --- */
+        .faq-list dt {
+            color: #fff;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .faq-list dd {
+            margin-left: 20px;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+
+        .icon-list li {
+            list-style: none;
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 5px;
+        }
+
+            .icon-list li i {
+                position: absolute;
+                left: 0;
+                top: 5px;
+            }
+    </style>
+}

@@ -1,0 +1,100 @@
+﻿@using Do_An_Cuoi_Mon.Models
+@{
+    var diemHienTai = (int)ViewBag.DiemHienTai;
+    var danhSachQuaTang = ViewBag.DanhSachQuaTang as List<QuaTang>;
+}
+
+<div class="exchange-rewards-section card p-4 mb-4" style="background-color: #1a2029; border: 1px solid #333;">
+    <h4 class="section-title text-center mb-4" style="color: #ffc107; font-weight: bold;">✨ Quy Đổi Quà Tặng ✨</h4>
+
+    @* Thông tin điểm hiện tại *@
+    <div class="current-points-info text-center mb-4 p-3 rounded" style="background-color: #0f171e; border: 1px dashed #555;">
+        <p class="mb-1" style="font-size: 1.1em;">Điểm thưởng hiện có: <span id="currentPoints" class="points-number" style="font-size: 1.5em; color: #e71a0f; font-weight: bold;">@diemHienTai</span> điểm</p>
+        <p class="points-note text-muted" style="font-size: 0.9em;">Ví dụ: 1000 điểm ≈ 100,000 VNĐ</p>
+    </div>
+
+    @* Danh sách các phần quà có thể quy đổi *@
+    <div class="rewards-list row">
+        @if (danhSachQuaTang != null && danhSachQuaTang.Any())
+        {
+            @foreach (var reward in danhSachQuaTang)
+            {
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="reward-item text-center p-3 rounded h-100 d-flex flex-column"
+                         style="background-color: #242d38; border: 1px solid #444;">
+
+                        <img src="~/images/@(string.IsNullOrWhiteSpace(reward.HinhAnh) ? "default.png" : reward.HinhAnh)"
+                             alt="@reward.TenQua"
+                             class="img-fluid reward-img mb-3 mx-auto"
+                             style="max-height: 120px; width: 120px; object-fit: cover; border-radius: 8px;"
+                             onerror="this.onerror=null; this.src='~/images/default.png';">
+
+                        <h5 class="mb-2" style="color: #fff; font-weight: 600;">@reward.TenQua</h5>
+
+                        <p class="points-required mb-3" style="color: #ffc107; font-size: 1.1em;">
+                            <strong>@reward.DiemCanThiet điểm</strong>
+                        </p>
+
+                        <p class="text-muted mb-3 flex-grow-1" style="font-size: 0.9em;">@reward.MoTa</p>
+
+                        @if (diemHienTai >= reward.DiemCanThiet)
+                        {
+                            <button class="btn btn-danger btn-exchange w-100"
+                                    data-reward-id="@reward.Id"
+                                    data-reward-name="@reward.TenQua"
+                                    style="background-color: #e71a0f; border: none;">
+                                <i class="fas fa-gift me-2"></i>Quy Đổi Ngay
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary w-100" disabled>
+                                <i class="fas fa-lock me-2"></i>Thiếu @(reward.DiemCanThiet - diemHienTai) điểm
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-warning text-center" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Hiện tại chưa có chương trình quy đổi quà nào.
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    // Hàm xử lý AJAX cho Quy đổi quà
+    $(document).ready(function () {
+        $('.btn-exchange').click(function () {
+            var rewardId = $(this).data('reward-id');
+            var rewardName = $(this).data('reward-name');
+
+            if (confirm(`Bạn có chắc chắn muốn quy đổi quà "${rewardName}"?`)) {
+                $.ajax({
+                    url: '@Url.Action("QuyDoiQua", "TaiKhoanND")', // Gọi đến Action QuyDoiQua
+                    type: 'POST',
+                    data: { rewardId: rewardId },
+                    success: function (response) {
+                        if (response.success) {
+                            alert(response.message);
+                            // Cập nhật điểm hiện tại trên giao diện mà không cần load lại trang
+                            $('#currentPoints').text(response.newPoints);
+                            window.location.reload(); // Tải lại để cập nhật nút và lịch sử
+                        } else {
+                            alert('Quy đổi thất bại: ' + response.message);
+                        }
+                    },
+                    error: function () {
+                        alert('Đã xảy ra lỗi kết nối. Vui lòng thử lại.');
+                    }
+                });
+            }
+        });
+    });
+</script>

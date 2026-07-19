@@ -1,0 +1,303 @@
+﻿@model IEnumerable<Do_An_Cuoi_Mon.Models.Phim>
+@{
+    ViewData["Title"] = "Liên hoan phim, Tuần phim";
+    var listTinTuc = ViewBag.ListTinTuc as List<Do_An_Cuoi_Mon.Models.TinTuc>;
+}
+
+@section Styles {
+    <style>
+        body {
+            background-color: #0f171e;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* --- 1. BANNER CAROUSEL --- */
+        /* Fix lỗi banner không hiện hoặc bị đen */
+        .lhp-carousel {
+            width: 100%;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #333;
+        }
+
+        .carousel-item {
+            height: 500px; /* Chiều cao cố định cho banner */
+            background-color: #000;
+        }
+
+            .carousel-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover; /* Đảm bảo ảnh phủ kín khung */
+                object-position: center;
+            }
+
+        /* Nút chuyển slide to và đậm */
+        .carousel-control-prev, .carousel-control-next {
+            width: 5%;
+            opacity: 0.8;
+        }
+
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            width: 3rem;
+            height: 3rem;
+            filter: drop-shadow(0 0 5px rgba(0,0,0,0.8));
+        }
+
+        /* --- 2. SECTION TITLE --- */
+        .container-custom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            margin-top: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+        }
+
+        .dot-red {
+            color: #e71a0f;
+            font-size: 12px;
+            margin-right: 12px;
+            transform: scale(1.5);
+        }
+
+        /* --- 3. MOVIE CARD (Giống hình image_594986.jpg) --- */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 cột đều nhau */
+            gap: 30px; /* Khoảng cách giữa các phim */
+        }
+
+        .card-movie {
+            display: block;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            background: transparent;
+        }
+
+            .card-movie:hover {
+                transform: translateY(-10px);
+            }
+
+            .card-movie img {
+                width: 100%;
+                aspect-ratio: 2/3; /* Tỷ lệ chuẩn poster phim */
+                object-fit: cover;
+                border-radius: 12px; /* Bo góc mềm mại */
+                box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+                margin-bottom: 15px;
+            }
+
+        .movie-date {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .movie-title {
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .card-movie:hover .movie-title {
+            color: #e71a0f;
+        }
+
+        /* --- 4. NEWS CARD (Giống hình image_58cdc3.jpg) --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 cột */
+            gap: 30px;
+        }
+
+        .news-card {
+            background-color: #111; /* Nền đen nhạt */
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+            .news-card:hover {
+                border-color: #333;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                transform: translateY(-5px);
+            }
+
+        .news-img-wrap {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+            .news-img-wrap img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s;
+            }
+
+        .news-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .news-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-time {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .news-header {
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        .news-card:hover .news-header {
+            color: #e71a0f;
+        }
+
+        /* Responsive Mobile */
+        @@media (max-width: 768px) {
+            .movie-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .carousel-item {
+                height: 250px;
+            }
+        }
+    </style>
+}
+
+<!-- 1. BANNER CAROUSEL -->
+<div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="1"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/images/0017307.webp" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Banner 1">
+        </div>
+        <div class="carousel-item">
+            <img src="~/images/0017834.webp" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Banner 2">
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<div class="container-custom">
+
+    <!-- 2. LIÊN HOAN PHIM, TUẦN PHIM -->
+    <div class="section-header">
+        <div class="section-title">
+            <i class="fas fa-circle dot-red"></i> Liên hoan phim, Tuần phim
+        </div>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger bg-dark border-danger text-white">@ViewBag.Error</div>
+    }
+
+    <div class="movie-grid">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var phim in Model)
+            {
+                <a href="@Url.Action("Details", "Phim", new { id = phim.Id })" class="card-movie">
+                    <!-- Ảnh Poster Phim -->
+                    <img src="~/images/@phim.HinhAnh" alt="@phim.TenPhim"
+                         onerror="this.src='https://via.placeholder.com/300x450?text=No+Image'">
+
+                    <div class="movie-info">
+                        <span class="movie-date">
+                            Phim liên hoan | @(phim.NgayKhoiChieu?.ToString("dd/MM/yyyy") ?? "Sắp chiếu")
+                        </span>
+                        <h5 class="movie-title">@phim.TenPhim</h5>
+                    </div>
+                </a>
+            }
+        }
+        else
+        {
+            <p class="text-center text-muted col-span-4">Hiện chưa có phim nào trong danh sách.</p>
+        }
+    </div>
+
+    <!-- 3. TIN TỨC (SỰ KIỆN) - GIỐNG HÌNH MẪU -->
+    <div class="section-header" style="margin-top: 80px; border-bottom: none; margin-bottom: 20px;">
+        <div class="section-title">
+            <i class="fas fa-circle dot-red"></i> Tin tức
+        </div>
+    </div>
+
+    <div class="news-grid mb-5">
+        @if (listTinTuc != null && listTinTuc.Any())
+        {
+            foreach (var news in listTinTuc)
+            {
+                <a href="@Url.Action("Details", "TinTuc", new { id = news.Id })" class="news-card">
+                    <div class="news-img-wrap">
+                        <!-- Ảnh Tin tức -->
+                        <img src="~/images/@news.HinhAnh" alt="@news.TieuDe"
+                             onerror="this.src='https://via.placeholder.com/400x250?text=News+Image'">
+                    </div>
+                    <div class="news-body">
+                        <span class="news-time">
+                            @(news.NgayDang?.ToString("HH:mm dd/MM/yyyy") ?? "Mới cập nhật")
+                        </span>
+                        <div class="news-header">@news.TieuDe</div>
+                    </div>
+                </a>
+            }
+        }
+        else
+        {
+            <p class="text-muted">Chưa có tin tức nào.</p>
+        }
+    </div>
+
+</div>

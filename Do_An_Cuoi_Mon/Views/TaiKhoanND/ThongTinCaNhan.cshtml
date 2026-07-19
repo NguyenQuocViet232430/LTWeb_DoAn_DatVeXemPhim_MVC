@@ -1,0 +1,710 @@
+﻿@using Do_An_Cuoi_Mon.Models
+@model Do_An_Cuoi_Mon.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+
+    // Lấy dữ liệu từ Controller
+    var lichSuMuaVe = ViewBag.LichSuMuaVe as List<DatVe>;
+    var danhSachQuaTang = ViewBag.DanhSachQuaTang as List<QuaTang>;
+    var lichSuDiemThuong = ViewBag.LichSuDiemThuong as List<LichSuDiemThuong>;
+    var diemHienTai = ViewBag.DiemHienTai != null ? (int)ViewBag.DiemHienTai : 0;
+}
+
+@section Styles {
+    <style>
+        .profile-page {
+            background-color: #0f171e;
+            min-height: 800px;
+            padding: 50px 0;
+            color: #fff;
+        }
+
+        /* Tabs Style */
+        .nav-pills {
+            justify-content: center;
+            margin-bottom: 40px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+            .nav-pills .nav-item {
+                cursor: pointer;
+            }
+
+            .nav-pills .nav-link {
+                background-color: #1a2029;
+                color: #ccc;
+                border: 1px solid #333;
+                border-radius: 50px;
+                padding: 10px 25px;
+                font-weight: 600;
+                text-transform: uppercase;
+                transition: 0.3s;
+                font-size: 14px;
+            }
+
+                .nav-pills .nav-link:hover {
+                    border-color: #e71a0f;
+                    color: #fff;
+                }
+
+                .nav-pills .nav-link.active {
+                    background-color: #e71a0f !important;
+                    color: #fff !important;
+                    border-color: #e71a0f;
+                    box-shadow: 0 0 15px rgba(231, 26, 15, 0.5);
+                }
+
+        /* Content & Form */
+        .tab-content {
+            position: relative;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+            .tab-pane.active {
+                display: block;
+            }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-card {
+            background-color: #151f28;
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-control-dark {
+            background-color: #0b1116;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+            .form-control-dark:focus {
+                background-color: #0b1116;
+                color: #fff;
+                border-color: #e71a0f;
+                box-shadow: none;
+            }
+
+        label {
+            font-weight: 600;
+            color: #ccc;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .btn-save {
+            background-color: #e71a0f;
+            color: #fff;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+            .btn-save:hover {
+                background-color: #c0150c;
+                color: #fff;
+            }
+
+        /* Tables & Tickets */
+        .history-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+            .history-table th {
+                background-color: #0b1116;
+                padding: 15px;
+                color: #fff;
+                font-weight: bold;
+                border-bottom: 1px solid #333;
+                text-align: left;
+            }
+
+            .history-table td {
+                padding: 15px;
+                background-color: #1a2029;
+                border-bottom: 1px solid #333;
+                color: #ccc;
+            }
+
+        .ticket-card {
+            background: linear-gradient(135deg, #1a2029 0%, #0f1419 100%);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .ticket-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 4px;
+                height: 100%;
+                background: linear-gradient(180deg, #e71a0f 0%, #ff6b6b 100%);
+            }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #444;
+        }
+
+        .ticket-status {
+            background-color: #2ecc71;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .ticket-seats .seats-list {
+            color: #f56a2c;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .ticket-price {
+            text-align: right;
+            font-size: 20px;
+            color: #f56a2c;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+            .empty-state i {
+                font-size: 60px;
+                margin-bottom: 20px;
+                color: #444;
+            }
+
+        /* Rewards */
+        .reward-item {
+            background-color: #1a2029;
+            border: 1px solid #333;
+            border-radius: 8px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+            .reward-item:hover {
+                transform: translateY(-5px);
+                border-color: #e71a0f;
+            }
+
+        .points-badge {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+    </style>
+
+}
+
+<div class="profile-page">
+    <div class="container">
+        <h2 class="text-center text-uppercase mb-5 font-weight-bold">Thông tin cá nhân</h2>
+
+        <ul class="nav nav-pills" id="pills-tab">
+            <li class="nav-item"><a class="nav-link active" href="javascript:void(0)" onclick="openTab(event, 'pills-info')">Tài khoản của tôi</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="openTab(event, 'pills-card')">Thẻ thành viên U22</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="openTab(event, 'pills-history')">Lịch sử mua vé</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="openTab(event, 'pills-points')">Lịch sử điểm thưởng</a></li>
+        </ul>
+
+        <div class="tab-content mt-4">
+
+            <div class="tab-pane active" id="pills-info">
+                <div class="profile-card">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success bg-success text-white border-0">@TempData["SuccessMessage"]</div>
+                    }
+
+                    <form asp-action="CapNhatThongTin" method="post">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>Họ tên *</label>
+                                <input type="text" class="form-control form-control-dark" name="HoTen" value="@Model.HoTen">
+                            </div>
+                            <div class="col-md-6">
+                                <label>Số điện thoại *</label>
+                                <input type="text" class="form-control form-control-dark" name="SoDienThoai" value="@Model.SoDienThoai">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>Email (Tên đăng nhập)</label>
+                                <input type="text" class="form-control form-control-dark" value="@Model.Email" readonly style="background-color: #222; color: #777; cursor: not-allowed;">
+                            </div>
+                            <div class="col-md-6">
+                                <label>Địa chỉ</label>
+                                <input type="text" class="form-control form-control-dark" name="DiaChi" value="@Model.DiaChi" placeholder="Nhập địa chỉ của bạn...">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>Ngày sinh</label>
+                                <input type="date" class="form-control form-control-dark" name="NgaySinh" value="@(Model.NgaySinh?.ToString("yyyy-MM-dd"))">
+                            </div>
+                            <div class="col-md-6">
+                                <label>Giới tính</label>
+                                <select class="form-control form-control-dark" name="GioiTinh">
+                                    <option value="Nam" selected="@(Model.GioiTinh == "Nam")">Nam</option>
+                                    <option value="Nu" selected="@(Model.GioiTinh == "Nu")">Nữ</option>
+                                    <option value="Khac" selected="@(Model.GioiTinh == "Khac")">Khác</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="text-right d-flex justify-content-end align-items-center mt-4">
+                            <button type="button" class="btn btn-outline-light mr-3" style="margin-right: 10px;">Đổi mật khẩu</button>
+                            <button type="submit" class="btn btn-save mt-0">Lưu thông tin</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="tab-pane" id="pills-card">
+                <div class="profile-card">
+                    @if (!string.IsNullOrEmpty(Model.CCCD))
+                    {
+                        <div class="text-center">
+                            <h4 class="mb-4 text-success" style="font-weight: bold;">
+                                <i class="fas fa-check-circle"></i> Bạn đã đăng ký thành viên U22
+                            </h4>
+                            <p style="font-size: 1.2em; color: #fff; margin-bottom: 10px;">
+                                Mã thẻ/CCCD: <strong style="color: #e71a0f; font-size: 1.3em;">@Model.CCCD</strong>
+                            </p>
+                            <p style="color: #ccc; font-size: 1em;">
+                                Hãy mang CCCD đến rạp để nhận ưu đãi!
+                            </p>
+                        </div>
+                    }
+                    else
+                    {
+                        <h4 class="text-center text-uppercase mb-4 font-weight-bold text-white">Đăng ký thành viên U22</h4>
+                        <form asp-action="DangKyThanhVien" method="post">
+                            @{
+                                var splitName = Model.HoTen?.Split(' ');
+                                var ho = splitName != null && splitName.Length > 1 ? splitName[0] : "";
+                                var ten = splitName != null && splitName.Length > 0 ? Model.HoTen.Substring(ho.Length).Trim() : "";
+                            }
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Họ <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-dark" name="Ho" value="@ho" placeholder="Nguyễn">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Tên <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-dark" name="Ten" value="@ten" placeholder="Văn A">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Số điện thoại <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-dark" name="SoDienThoai" value="@Model.SoDienThoai">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Địa chỉ</label>
+                                    <input type="text" class="form-control form-control-dark" name="DiaChi" value="@Model.DiaChi" placeholder="Nhập địa chỉ...">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Ngày sinh <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control form-control-dark" name="NgaySinh" value="@(Model.NgaySinh?.ToString("yyyy-MM-dd") ?? DateTime.Now.ToString("yyyy-MM-dd"))">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Giới tính <span class="text-danger">*</span></label>
+                                    <select class="form-control form-control-dark" name="GioiTinh">
+                                        <option value="Nam" selected="@(Model.GioiTinh == "Nam")">Nam</option>
+                                        <option value="Nu" selected="@(Model.GioiTinh == "Nu")">Nữ</option>
+                                        <option value="Khac" selected="@(Model.GioiTinh == "Khac")">Khác</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>Số CCCD/ HSSV <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-dark" name="CCCD" placeholder="Nhập số CCCD hoặc Thẻ HSSV để xác thực">
+                                </div>
+                            </div>
+
+                            <div class="text-right d-flex justify-content-end mt-4">
+                                <button type="submit" class="btn btn-danger font-weight-bold px-4 py-2" style="border-radius: 4px;">
+                                    Xác nhận
+                                </button>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+
+            <!-- ================= TAB LỊCH SỬ VÉ ================= -->
+            <div class="tab-pane" id="pills-history">
+                <div class="profile-card">
+
+                    @if (lichSuMuaVe.Any())
+                    {
+                        foreach (var ve in lichSuMuaVe)
+                        {
+                            var ghe = ve.ChiTiet != null
+                            ? string.Join(", ", ve.ChiTiet.Select(c => c.Ghe?.TenGhe))
+                            : "...";
+
+                            @* <div class="ticket-card">
+                                <div class="ticket-header">
+                                    <h5>@(ve.LichChieu?.Phim?.TenPhim ?? "Không xác định")</h5>
+                                    <span class="ticket-status @(ve.TrangThai==1?"bg-success":ve.TrangThai==0?"bg-warning":"bg-secondary")">
+                                        @(ve.TrangThai == 1 ? "Đã thanh toán" : ve.TrangThai == 0 ? "Chưa thanh toán" : "Đã hủy")
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <b>Ngày:</b> @ve.LichChieu?.NgayChieu.ToString("dd/MM/yyyy") <br />
+                                    <b>Giờ:</b> @ve.LichChieu?.GioChieu.ToString(@"hh\:mm") <br />
+                                    <b>Phòng:</b> @ve.LichChieu?.PhongChieu?.TenPhong
+                                </div>
+
+                                <div class="ticket-seats mt-2">
+                                    <label>Ghế</label>
+                                    <div class="seats-list">@ghe</div>
+                                </div>
+
+                                <div class="ticket-price mt-2">
+                                    Tổng tiền: @ve.TongTien.ToString("#,##0") đ
+                                </div>
+
+                                @if (ve.TrangThai == 1 &&
+                               ve.LichChieu != null &&
+                               DateTime.Now < ve.LichChieu.NgayChieu.Date.Add(ve.LichChieu.GioChieu))
+                                {
+                                    <form asp-action="HuyVe" asp-controller="TaiKhoanND" method="post" onsubmit="return confirmHuyVe(@ve.Id)">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@ve.Id" />
+                                        <button class="btn btn-outline-danger btn-sm mt-2">Hủy vé</button>
+                                    </form>
+                                }
+                            </div> *@
+
+                            <div class="ticket-card">
+                                <div class="ticket-header">
+                                    <h5>@(ve.LichChieu?.Phim?.TenPhim ?? "Không xác định")</h5>
+                                    <span class="ticket-status @(ve.TrangThai == 1 ? "bg-success" : ve.TrangThai == 0 ? "bg-warning" : "bg-secondary")">
+                                        @if (ve.TrangThai == 1)
+                                        {
+                                            <text>Đã thanh toán</text>
+                                        }
+                                        else if (ve.TrangThai == 0)
+                                        {
+
+                                            <text>Chưa thanh toán</text>
+                                        }
+                                       
+                                        else if (ve.TrangThai == 2)
+                                        {
+                                            <text>⏳ Chờ duyệt hủy</text>
+                                        }
+                                        else if (ve.TrangThai == 3)
+                                        {
+                                            <text>❌ Đã hủy</text>
+                                        }
+
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <b>Ngày:</b> @ve.LichChieu?.NgayChieu.ToString("dd/MM/yyyy") <br />
+                                    <b>Giờ:</b> @ve.LichChieu?.GioChieu.ToString(@"hh\:mm") <br />
+                                    <b>Phòng:</b> @ve.LichChieu?.PhongChieu?.TenPhong
+                                </div>
+
+                                <div class="ticket-seats mt-2">
+                                    <label>Ghế</label>
+                                    <div class="seats-list">@ghe</div>
+                                </div>
+
+                                <div class="ticket-price mt-2">
+                                    Tổng tiền: @ve.TongTien.ToString("#,##0") đ
+                                </div>
+
+                                @if (ve.TrangThai == 1)
+                                {
+                                    <button class="btn btn-outline-danger btn-sm mt-3" onclick="requestCancelTicket(@ve.Id)">
+                                        <i class="fas fa-ban me-1"></i> Gửi yêu cầu hủy
+                                    </button>
+                                }
+                                else if (ve.TrangThai == 2)
+                                {
+                                    <div class="mt-3 text-warning font-weight-bold" style="font-size: 0.9em;">
+                                        <i class="fas fa-hourglass-half"></i> Đang chờ quản trị viên duyệt...
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="empty-state">Bạn chưa mua vé nào</div>
+                    }
+
+                </div>
+            </div>
+
+            <div class="tab-pane" id="pills-points">
+                <div class="profile-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-3" style="border-bottom: 1px dashed #444;">
+                        <h4 class="m-0">Điểm hiện tại: <span id="userPoints" class="text-danger font-weight-bold" style="font-size: 28px;">@diemHienTai</span></h4>
+                        <span style="color: #e0e0e0; font-size: 0.95em;">100 điểm ≈ 10.000đ</span>
+                    </div>
+                    <h5 class="text-warning mb-3">🎁 Danh sách quà tặng</h5>
+                    <div class="row">
+                        @if (danhSachQuaTang != null && danhSachQuaTang.Any())
+                        {
+                            foreach (var gift in danhSachQuaTang)
+                            {
+                                <div class="col-md-4 mb-4">
+                                    <div class="reward-item p-3 text-center h-100">
+                                        <img src="/images/@(string.IsNullOrEmpty(gift.HinhAnh) ? "default.png" : gift.HinhAnh)"
+                                             alt="@gift.TenQua"
+                                             class="img-fluid reward-img mb-3"
+                                             style="max-height: 80px; object-fit: contain;"
+                                             onerror="this.onerror=null; this.src='/images/default.png';">
+                                        <h6 class="font-weight-bold text-white">@gift.TenQua</h6>
+                                        <p class="points-badge mb-2">@gift.DiemCanThiet điểm</p>
+                                        @if (diemHienTai >= gift.DiemCanThiet)
+                                        {
+                                            <button class="btn btn-sm btn-outline-danger btn-exchange" data-id="@gift.Id" data-name="@gift.TenQua">Đổi ngay</button>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-sm btn-secondary" disabled>Thiếu điểm</button>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="col-12 text-center" style="color: #fff; opacity: 0.8;">Hiện chưa có quà tặng nào.</p>
+                        }
+                    </div>
+
+                    <h5 class="text-warning mb-3 mt-4">📜 Lịch sử giao dịch</h5>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Nội dung</th>
+                                <th class="text-center">Mã đổi quà</th>
+                                <th>Điểm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (lichSuDiemThuong != null && lichSuDiemThuong.Any())
+                            {
+                                foreach (var ls in lichSuDiemThuong)
+                                {
+                                    <tr>
+                                        <td>@ls.ThoiGian.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td>@ls.MoTa</td>
+
+                                        <td class="text-center">
+                                            @if (!string.IsNullOrEmpty(ls.MaGiaoDich))
+                                            {
+                                                <span class="badge badge-warning" style="font-size: 14px; background-color: #ffc107; color: #000; padding: 5px 10px;">@ls.MaGiaoDich</span>
+                                            }
+                                            else
+                                            {
+                                                <span>-</span>
+                                            }
+                                        </td>
+
+                                        <td class="@(ls.DiemThayDoi > 0 ? "text-success" : "text-danger") font-weight-bold">@(ls.DiemThayDoi > 0 ? "+" : "")@ls.DiemThayDoi</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="4" class="text-center py-3">Chưa có lịch sử điểm.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // --- 1. THUẬT TOÁN CHUYỂN TAB (ĐÃ TỐI ƯU) ---
+        function openTab(evt, tabId) {
+            // Ẩn tất cả nội dung tab
+            var tabcontents = document.getElementsByClassName("tab-pane");
+            for (var i = 0; i < tabcontents.length; i++) {
+                tabcontents[i].style.display = "none";
+                tabcontents[i].classList.remove("active");
+            }
+
+            // Xóa active ở tất cả các nút menu
+            var tablinks = document.querySelectorAll(".nav-pills .nav-link");
+            for (var i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            // Hiện tab được chọn
+            var targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.style.display = "block";
+                setTimeout(() => targetTab.classList.add("active"), 10); // Delay nhỏ để có hiệu ứng fade
+            }
+
+            // Active nút bấm tương ứng
+            if(evt && evt.currentTarget) {
+                evt.currentTarget.classList.add("active");
+            } else {
+                // Tự tìm nút trong menu để active (trường hợp load trang)
+                var link = document.querySelector(`.nav-link[onclick*="${tabId}"]`);
+                if(link) link.classList.add("active");
+            }
+        }
+
+        // --- 2. TỰ ĐỘNG MỞ TAB KHI LOAD TRANG ---
+        window.addEventListener('load', function() {
+            // Ưu tiên 1: Lấy từ URL Hash (#pills-history)
+            var hash = window.location.hash;
+            if (hash) {
+                var id = hash.substring(1);
+                if (document.getElementById(id)) openTab(null, id);
+            }
+            // Ưu tiên 2: Lấy từ tham số Controller (?activeTab=pills-card)
+            else {
+                const urlParams = new URLSearchParams(window.location.search);
+                const activeTab = urlParams.get('activeTab');
+                if (activeTab && document.getElementById(activeTab)) {
+                    openTab(null, activeTab);
+                }
+            }
+        });
+
+        // --- 3. THUẬT TOÁN HỦY VÉ (POPUP + GỬI FORM ẨN) ---
+        function requestCancelTicket(id) {
+            Swal.fire({
+                title: 'Gửi yêu cầu hủy vé?',
+                text: "Bạn cần nhập lý do hủy vé để Admin xét duyệt.",
+                input: 'textarea',
+                inputPlaceholder: 'Nhập lý do tại đây (VD: Bận đột xuất)...',
+                showCancelButton: true,
+                confirmButtonText: 'Gửi yêu cầu',
+                cancelButtonText: 'Đóng',
+                confirmButtonColor: '#d33',
+                background: '#1e1e1e', // Màu nền tối cho hợp giao diện
+                color: '#fff',        // Chữ trắng
+                inputValidator: (value) => {
+                    if (!value) return 'Bạn bắt buộc phải nhập lý do!'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Tạo một Form ẩn bằng JS để gửi dữ liệu về Controller
+                    var form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = '@Url.Action("YeuCauHuyVe", "TaiKhoanND")';
+
+                    // Input ID Vé
+                    var inputId = document.createElement('input');
+                    inputId.type = 'hidden';
+                    inputId.name = 'id';
+                    inputId.value = id;
+
+                    // Input Lý Do
+                    var inputLyDo = document.createElement('input');
+                    inputLyDo.type = 'hidden';
+                    inputLyDo.name = 'lyDo';
+                    inputLyDo.value = result.value;
+
+                    // Gắn vào Body và Submit
+                    form.appendChild(inputId);
+                    form.appendChild(inputLyDo);
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        }
+
+        // --- 4. THUẬT TOÁN ĐỔI QUÀ (GIỮ NGUYÊN CỦA BẠN) ---
+        $(document).ready(function() {
+            $('.btn-exchange').click(function() {
+                var btn = $(this);
+                var rewardId = btn.data('id');
+                var rewardName = btn.data('name');
+                if(confirm('Bạn muốn dùng điểm để đổi quà: ' + rewardName + '?')) {
+                    $.ajax({
+                        url: '@Url.Action("QuyDoiQua", "TaiKhoanND")',
+                        type: 'POST',
+                        data: { rewardId: rewardId },
+                        success: function(res) {
+                            if(res.success) {
+                                alert(`🎉 Đổi quà thành công! Mã: ${res.voucherCode}`);
+                                $('#userPoints').text(res.newPoints);
+                                location.reload();
+                            } else { alert('Lỗi: ' + res.message); }
+                        },
+                        error: function() { alert('Lỗi kết nối server.'); }
+                    });
+                }
+            });
+        });
+    </script>
+}
+

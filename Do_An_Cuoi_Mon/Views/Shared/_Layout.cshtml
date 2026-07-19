@@ -1,0 +1,541 @@
+﻿@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Trung tâm Chiếu phim Quốc gia</title>
+
+    <!-- CSS Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/assets/css/base.css" rel="stylesheet" />
+    <link href="~/css/style_trangchu.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+    <!-- Bootstrap Icons (BẮT BUỘC cho icon 👁️ 🔒 ✉️ ...) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <!-- Google Fonts: Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+                   GLOBAL
+                ========================================================= */
+        body {
+            background-color: #0f171e;
+            color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            padding-top: 100px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* =========================================================
+                   NAVBAR – PREMIUM CINEMA THEME
+                ========================================================= */
+        .navbar {
+            background: linear-gradient(180deg, #141b24, #0f171e) !important;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+            backdrop-filter: blur(6px);
+            transition: all 0.3s ease;
+        }
+
+            .navbar.scrolled {
+                background: rgba(15, 23, 30, 0.95) !important;
+                padding: 10px 0;
+            }
+
+        /* Logo */
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #fff !important;
+            text-transform: uppercase;
+        }
+
+            .navbar-brand span {
+                line-height: 1.1;
+            }
+
+            .navbar-brand img {
+                height: 48px;
+                margin-right: 12px;
+                filter: drop-shadow(0 2px 6px rgba(231,26,15,0.6));
+            }
+
+        /* Menu link */
+        .navbar-nav .nav-link {
+            color: #cfd6df !important;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 10px 16px;
+            text-transform: uppercase;
+            position: relative;
+            transition: 0.3s;
+        }
+
+            .navbar-nav .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: 4px;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(90deg, #e71a0f, #ff6a00);
+                transform: translateX(-50%);
+                transition: 0.3s;
+                border-radius: 10px;
+            }
+
+            .navbar-nav .nav-link:hover::after,
+            .navbar-nav .nav-link.active::after {
+                width: 70%;
+            }
+
+            .navbar-nav .nav-link:hover {
+                color: #ffffff !important;
+            }
+
+        /* Nhân viên */
+        .navbar-nav .text-warning {
+            color: #f5c16c !important;
+            text-shadow: 0 0 6px rgba(245,193,108,0.5);
+        }
+
+        /* Admin */
+        .navbar-nav .text-danger {
+            color: #ff4d4d !important;
+            text-shadow: 0 0 6px rgba(255,77,77,0.6);
+        }
+
+        /* =========================================================
+                   BUTTON LOGIN / REGISTER
+                ========================================================= */
+        .btn-custom {
+            border-radius: 999px;
+            padding: 8px 22px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .btn-register {
+            border: 1.5px solid #aaa;
+            color: #eee;
+            background: transparent;
+        }
+
+            .btn-register:hover {
+                background: #ffffff;
+                color: #111;
+                box-shadow: 0 6px 16px rgba(255,255,255,0.4);
+            }
+
+        .btn-login {
+            background: linear-gradient(135deg, #e71a0f, #ff5a1f);
+            border: none;
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(231,26,15,0.45);
+        }
+
+            .btn-login:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(231,26,15,0.6);
+            }
+
+        /* =========================================================
+                   USER DROPDOWN
+                ========================================================= */
+        .user-name-btn {
+            font-weight: 700;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+        }
+
+            .user-name-btn i {
+                font-size: 1.3em;
+                margin-right: 6px;
+            }
+
+        .dropdown-menu-dark {
+            background: #1b2430;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 8px 0;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+        }
+
+        .dropdown-item {
+            color: #d6dbe3;
+            padding: 12px 22px;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+            .dropdown-item i {
+                width: 22px;
+            }
+
+            .dropdown-item:hover {
+                background: linear-gradient(90deg, #e71a0f, #ff6a00);
+                color: #fff;
+                padding-left: 28px;
+            }
+
+        .dropdown-divider {
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        /* =========================================================
+                   FOOTER
+                ========================================================= */
+        footer {
+            background-color: #0b0e11;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+            border-top: 2px solid #1a2029;
+        }
+
+        .footer-links {
+            margin-bottom: 30px;
+        }
+
+            .footer-links a {
+                color: #aaa;
+                margin: 0 15px;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 500;
+                text-transform: uppercase;
+                transition: 0.3s;
+            }
+
+                .footer-links a:hover {
+                    color: #e71a0f;
+                    text-decoration: underline;
+                }
+
+        .social-icons a {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+            .social-icons a:hover {
+                transform: scale(1.15);
+            }
+
+        .contact-info p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .contact-info strong {
+            color: #ddd;
+            display: block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+    </style>
+
+
+    
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    @{
+        int? userId = Context.Session.GetInt32("NguoiDungId");
+        string hoTen = Context.Session.GetString("HoTen") ?? "Khách";
+        int role = Context.Session.GetInt32("LoaiTaiKhoan") ?? 0;
+    }
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <img src="~/images/{892840FF-A10B-4C36-B2D9-9B9EF570505D}.png"
+                     alt="Logo NCC"
+                     height="45"
+                     onerror="this.onerror=null; this.src='~/images/logo.png';" />
+                <span>NATIONAL<br>CINEMA CENTER</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="nav">
+                <!-- Menu Chính -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">
+                            <i class="fas fa-home me-1"></i> Trang chủ
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="LichChieu" asp-action="Index">
+                            <i class="fas fa-calendar-alt me-1"></i> Lịch chiếu
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="TinTuc" asp-action="Index">
+                            <i class="fas fa-newspaper me-1"></i> Tin tức
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="KhuyenMai" asp-action="Index">
+                            <i class="fas fa-gift me-1"></i> Khuyến mãi
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="GiaVe">
+                            <i class="fas fa-ticket-alt me-1"></i> Giá vé
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="LienHoanPhim" asp-action="Index">
+                            <i class="fas fa-film me-1"></i> Liên hoan phim
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="GioiThieu">
+                            <i class="fas fa-info-circle me-1"></i> Giới thiệu
+                        </a>
+                    </li>
+
+                    @* ===== MENU NHÂN VIÊN ===== *@
+                    @if (role == 1 || role == 2)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-warning fw-bold" asp-controller="ThongKe" asp-action="Index">
+                                <i class="fas fa-cash-register me-1"></i> Thống kê
+                            </a>
+                        </li>
+                    }
+
+                    @* ===== MENU ADMIN ===== *@
+                    @if (role == 2)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-danger fw-bold"
+                               href="#"
+                               data-bs-toggle="dropdown">
+                                <i class="fas fa-cog me-1"></i> Quản trị
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="AdminPhim" asp-action="Index">
+                                        <i class="fas fa-film"></i> Quản lý phim
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="AdminLichChieu" asp-action="Index">
+                                        <i class="fas fa-clock"></i> Lịch chiếu
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="AdminNguoiDung" asp-action="Index">
+                                        <i class="fas fa-users"></i> Người dùng
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="AdminHuyVe" asp-action="YeuCauHuy">
+                                        <i class="fas fa-times-circle"></i> Yêu cầu hủy vé
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+
+                <!-- Khu vực Tài khoản -->
+                <ul class="navbar-nav ms-auto align-items-center">
+                    @if (userId != null)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle user-name-btn"
+                               href="#"
+                               id="userDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> @hoTen
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="TaiKhoanND" asp-action="ThongTinCaNhan">
+                                        <i class="fas fa-id-card"></i> Thông tin cá nhân
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="TaiKhoanND" asp-action="TheThanhVien">
+                                        <i class="fas fa-crown"></i> Thẻ thành viên
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider bg-secondary"></li>
+                                <li>
+                                    <a class="dropdown-item text-danger fw-bold"
+                                       asp-controller="TaiKhoanND" asp-action="DangXuat">
+                                        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <button class="btn btn-custom btn-register" onclick="openDangKy()">
+                                Đăng ký
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="btn btn-custom btn-login" onclick="openDangNhap()">
+                                Đăng nhập
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main role="main" class="container pt-4">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <div class="footer-links">
+                <a asp-controller="Home" asp-action="ChinhSach">Chính sách</a>
+                <a asp-controller="LichChieu" asp-action="Index">Lịch chiếu</a>
+                <a asp-controller="TinTuc" asp-action="Index">Tin tức</a>
+                <a asp-controller="Home" asp-action="GiaVe">Giá vé</a>
+                <a asp-controller="Home" asp-action="HoiDap">Hỏi đáp</a>
+                <a asp-controller="Home" asp-action="LienHe">Liên hệ</a>
+            </div>
+
+            <div class="social-icons my-4">
+                <a href="https://www.facebook.com/chieuphimquocgiavn/" target="_blank">
+                    <img src="~/images/logofb.png" width="32" class="mx-1" alt="Facebook">
+                </a>
+                <a href="https://oa.zalo.me/ttcpqg" target="_blank">
+                    <img src="~/images/logozalo.png" width="32" class="mx-1" alt="Zalo">
+                </a>
+                <a href="https://www.youtube.com/@@TrungtamChieuphimQuocgiaNCC" target="_blank">
+                    <img src="~/images/logoyoutube.png" width="32" class="mx-1" alt="YouTube">
+                </a>
+                <span class="mx-3 text-secondary">|</span>
+                <a href="https://play.google.com/store/apps/details?id=vn.com.chieuphimquocgia.app&hl=en_US" target="_blank">
+                    <img src="~/images/ggplay.png" height="35" class="mx-1" alt="Google Play">
+                </a>
+                <a href="https://apps.apple.com/vn/app/chi%E1%BA%BFu-phim-qu%E1%BB%91c-gia-ncc/id6446946150" target="_blank">
+                    <img src="~/images/appstore.png" height="35" class="mx-1" alt="App Store">
+                </a>
+                <a href="http://online.gov.vn/Home/WebDetails/4519?AspxAutoDetectCookieSupport=1" target="_blank">
+                    <img src="~/images/bocongthuong.png" height="35" class="mx-1" alt="Bộ Công Thương">
+                </a>
+            </div>
+
+            <div class="contact-info">
+                <strong>Cơ quan chủ quản: BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH</strong>
+                <p>Bản quyền thuộc Trung tâm Chiếu phim Quốc gia</p>
+                <p>Giấy phép số: 224/GP-TTDT ngày 31/8/2010 - Chủ trách nhiệm: Vũ Đức Trung - Giám đốc</p>
+                <p>Địa chỉ: 87 Láng Hạ, Quận Ba Đình, TP. Hà Nội - Điện thoại: 024.35147191</p>
+                <p class="mt-3 text-secondary small">Copyright 2025, NCC All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL LOGIN & REGISTER -->
+    @await Html.PartialAsync("~/Views/TaiKhoanND/_DangNhap.cshtml")
+    @await Html.PartialAsync("~/Views/TaiKhoanND/_DangKy.cshtml")
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Effect Navbar khi cuộn trang
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Modal Functions
+        function closeAllModal() {
+            document.querySelectorAll('.modal.show').forEach(m => {
+                let modalInstance = bootstrap.Modal.getInstance(m);
+                if (modalInstance) modalInstance.hide();
+            });
+        }
+
+        function openDangNhap() {
+            closeAllModal();
+            let modalElement = document.getElementById('modalDangNhap');
+            if (modalElement) {
+                let modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+                modal.show();
+            }
+        }
+
+        function openDangKy() {
+            closeAllModal();
+            let modalElement = document.getElementById('modalDangKy');
+            if (modalElement) {
+                let modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+                modal.show();
+            }
+        }
+                document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("login") === "true") {
+                const modal = new bootstrap.Modal(
+                    document.getElementById("modalDangNhap")
+                );
+                modal.show();
+            }
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const navbar = document.querySelector(".navbar");
+            const main = document.querySelector("main");
+
+            function updateMainOffset() {
+                if (navbar && main) {
+                    main.style.marginTop = navbar.offsetHeight + "px";
+                }
+            }
+
+            updateMainOffset();
+            window.addEventListener("resize", updateMainOffset);
+        });
+    </script>
+
+</body>
+</html>

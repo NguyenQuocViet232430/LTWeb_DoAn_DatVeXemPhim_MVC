@@ -1,0 +1,179 @@
+﻿@model ThongKeVM
+@{
+    ViewData["Title"] = "Thống kê hệ thống";
+}
+
+<div class="container mt-4">
+
+    <h3 class="text-danger mb-4">
+        📊 THỐNG KÊ DOANH THU
+    </h3>
+
+    <!-- FORM LỌC NGÀY -->
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <label>Từ ngày</label>
+            <input type="date"
+                   name="from"
+                   value="@(((DateTime)ViewBag.TuNgay).ToString("yyyy-MM-dd"))"
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label>Đến ngày</label>
+            <input type="date"
+                   name="to"
+                   value="@(((DateTime)ViewBag.DenNgay).ToString("yyyy-MM-dd"))"
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <button class="btn btn-danger w-100">
+                🔍 Thống kê
+            </button>
+        </div>
+    </form>
+
+    <!-- TỔNG QUAN -->
+    <div class="row text-center mb-4">
+        <div class="col-md-6">
+            <div class="card bg-dark text-warning p-3">
+                <h5>Tổng vé đã bán</h5>
+                <h2>@Model.TongVe</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card bg-dark text-success p-3">
+                <h5>Tổng doanh thu</h5>
+                <h2>@Model.TongDoanhThu.ToString("N0") đ</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- BIỂU ĐỒ -->
+    <div class="card bg-dark p-3 mb-4">
+        <h5 class="text-info mb-3">📈 Doanh thu theo ngày</h5>
+
+        <!-- FIX: set height cho canvas -->
+        <div style="height:350px;">
+            <canvas id="chartDoanhThu"></canvas>
+        </div>
+    </div>
+
+    <!-- TOP PHIM -->
+    <div class="card bg-dark p-3">
+        <h5 class="text-warning">🎬 Top phim bán chạy</h5>
+
+        <table class="table table-dark table-bordered text-center mt-3">
+            <thead>
+                <tr>
+                    <th>Phim</th>
+                    <th>Số vé</th>
+                    <th>Doanh thu</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.TopPhim.Any())
+                {
+                    foreach (var p in Model.TopPhim)
+                    {
+                        <tr>
+                            <td>@p.TenPhim</td>
+                            <td>@p.SoVe</td>
+                            <td>@p.DoanhThu.ToString("N0") đ</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-muted">
+                            Không có dữ liệu
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const labels = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(
+            Model.DoanhThuTheoNgay.Select(x => x.Ngay.ToString("dd/MM/yyyy"))
+        )
+    );
+
+    const dataValues = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(
+            Model.DoanhThuTheoNgay.Select(x => (double)x.DoanhThu)
+        )
+    );
+
+    const canvas = document.getElementById('chartDoanhThu');
+
+    if (labels.length === 0) {
+        canvas.parentElement.innerHTML =
+            '<p class="text-muted text-center mt-4">Không có dữ liệu trong khoảng thời gian đã chọn</p>';
+    } else {
+        new Chart(canvas, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: dataValues,
+                    fill: true,
+                    tension: 0.35,
+                    borderColor: '#ff6384',
+                    backgroundColor: 'rgba(255,99,132,0.25)',
+                    borderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#fff'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (ctx) {
+                                return ctx.raw.toLocaleString('vi-VN') + ' đ';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#ccc' },
+                        grid: { color: 'rgba(255,255,255,0.05)' }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#ccc',
+                            callback: function (value) {
+                                if (value >= 1_000_000)
+                                    return (value / 1_000_000) + ' triệu';
+                                if (value >= 1_000)
+                                    return (value / 1_000) + 'k';
+                                return value;
+                            }
+                        },
+                        grid: { color: 'rgba(255,255,255,0.05)' }
+                    }
+                }
+            }
+        });
+    }
+</script>

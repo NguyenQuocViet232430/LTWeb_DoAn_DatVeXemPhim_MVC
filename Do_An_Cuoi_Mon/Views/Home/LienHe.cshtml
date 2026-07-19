@@ -1,0 +1,127 @@
+﻿@{
+    ViewData["Title"] = "Liên hệ";
+}
+
+@section Styles {
+    <!-- Nếu bạn muốn dùng file css cũ thì bỏ comment dòng dưới, nhưng tôi khuyên dùng CSS bên dưới để chuẩn Dark Mode -->
+    <!-- <link rel="stylesheet" href="~/assets/css/lien_he.css" /> -->
+
+    <style>
+        .contact-page {
+            background-color: #0f171e;
+            color: #fff;
+            padding: 50px 0 80px;
+            min-height: 800px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: whitesmoke; 
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        /* Cột thông tin bên trái */
+        .contact-info-box h3 {
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #e71a0f;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-left: 3px solid #fff;
+            padding-left: 10px;
+        }
+
+        .contact-info-box p {
+            color: #ccc;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .contact-info-box a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+            .contact-info-box a:hover {
+                color: #e71a0f;
+                text-decoration: underline;
+            }
+
+        /* Bản đồ */
+        .map-container {
+            border: 2px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            height: 100%;
+            min-height: 450px;
+        }
+
+            .map-container iframe {
+                width: 100%;
+                height: 100%;
+                min-height: 450px;
+            }
+    </style>
+}
+
+<div class="contact-page">
+    <div class="container">
+        <!-- Tiêu đề -->
+        <div class="row">
+            <div class="col-12">
+                <h1 class="page-title">Liên hệ</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Cột bên trái: Thông tin -->
+            <div class="col-lg-4 col-md-12 mb-4">
+                <div class="contact-info-box">
+                    <h3><i class="fas fa-map-marker-alt"></i> Trụ sở</h3>
+                    <p>Số 87 Láng Hạ, Phường Thành Công, Quận Ba Đình, Tp.Hà Nội</p>
+
+                    <h3><i class="fas fa-headset"></i> Hỗ trợ khách hàng</h3>
+                    <p>
+                        Hotline: <strong class="text-white">024.35141791</strong><br />
+                        Zalo: <a href="https://oa.zalo.me/ttcpqg" target="_blank">https://oa.zalo.me/ttcpqg</a><br />
+                        Giờ làm việc: 8:00 - 22:00<br />
+                        (Tất cả các ngày bao gồm cả Lễ tết)
+                    </p>
+
+                    <h3><i class="fas fa-bullhorn"></i> Liên hệ quảng cáo, sự kiện</h3>
+                    <p>
+                        <strong>Phòng dịch vụ</strong><br />
+                        Hotline: 024.35142856<br />
+                        Email: pdichvuncc@gmail.com
+                    </p>
+
+                    <h3><i class="fas fa-ticket-alt"></i> Liên hệ mua vé hợp đồng</h3>
+                    <p>
+                        <strong>Phòng Chiếu phim và Trưng bày Điện Ảnh</strong><br />
+                        Hotline: 024.35148647
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cột bên phải: Bản đồ -->
+            <div class="col-lg-8 col-md-12">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3724.096814183571!2d105.815978!3d21.028812!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab0d127a01e7%3A0xab069cd4eaa76ss!2sNational%20Cinema%20Center!5e0!3m2!1sen!2s!4v1749293199050!5m2!1sen!2s"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

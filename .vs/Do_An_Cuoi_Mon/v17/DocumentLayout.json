@@ -1,0 +1,853 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\taikhoanndcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\taikhoanndcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\taikhoannd\\_dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\taikhoannd\\_dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\models\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\models\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\models\\datvechitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\models\\datvechitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\models\\datve.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\models\\datve.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\thongkecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\thongkecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\tintuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\tintuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\phimcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\phimcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\lienhoanphimcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\lienhoanphimcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\lichchieucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\lichchieucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\khuyenmaicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\khuyenmaicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\datvecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\datvecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\adminphimcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\adminphimcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\adminnguoidungcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\adminnguoidungcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\adminlichchieucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\adminlichchieucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\controllers\\adminhuyvecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\controllers\\adminhuyvecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminnguoidung\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminnguoidung\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminnguoidung\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminnguoidung\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminnguoidung\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminnguoidung\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminlichchieu\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminlichchieu\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminlichchieu\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminlichchieu\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminlichchieu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminlichchieu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminlichchieu\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminlichchieu\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminhuyve\\yeucauhuy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminhuyve\\yeucauhuy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\models\\thongkevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\models\\thongkevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\models\\quenmatkhauotp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\models\\quenmatkhauotp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\models\\phim.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\models\\phim.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\models\\ghe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\models\\ghe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\models\\cinemadbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\models\\cinemadbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\thongke\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\thongke\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\taikhoannd\\thongtincanhan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\taikhoannd\\thongtincanhan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\taikhoannd\\thethanhvien.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\taikhoannd\\thethanhvien.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\taikhoannd\\quydoiqua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\taikhoannd\\quydoiqua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\taikhoannd\\quenmatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\taikhoannd\\quenmatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\taikhoannd\\_dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\taikhoannd\\_dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\phim\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\phim\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\home\\giave.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\home\\giave.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\home\\chinhsach.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\home\\chinhsach.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\datve\\thanhtoan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\datve\\thanhtoan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\datve\\chonghe.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\datve\\chonghe.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminphim\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminphim\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminphim\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminphim\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminphim\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminphim\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminphim\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminphim\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\adminphim\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\adminphim\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|d:\\b\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\l\u1EADp tr\u00ECnh web\\10_website r\u1EA1p chi\u1EBFu phim\\do_an_cuoi_mon\\do_an_cuoi_mon\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{69A4DD25-69CA-4D01-A809-459DEA416920}|Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon.csproj|solutionrelative:do_an_cuoi_mon\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TaiKhoanNDController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\TaiKhoanNDController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\TaiKhoanNDController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\TaiKhoanNDController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\TaiKhoanNDController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T11:55:12.516Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "TinTucController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\TinTucController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\TinTucController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\TinTucController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\TinTucController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-21T08:46:08.342Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ThongKeController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\ThongKeController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\ThongKeController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\ThongKeController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\ThongKeController.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAYwBEAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T13:14:37.856Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DatVe.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\DatVe.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Models\\DatVe.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\DatVe.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Models\\DatVe.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAzwBkAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T13:08:58.677Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DatVeChiTiet.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\DatVeChiTiet.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Models\\DatVeChiTiet.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\DatVeChiTiet.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Models\\DatVeChiTiet.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T13:09:33.807Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NguoiDung.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\NguoiDung.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Models\\NguoiDung.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\NguoiDung.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Models\\NguoiDung.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAiwCkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T12:30:10.523Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_DangNhap.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\_DangNhap.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\_DangNhap.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\_DangNhap.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\_DangNhap.cshtml",
+              "ViewState": "AgIAAO0AAAAAAAAAAAAAAKEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T12:41:52.78Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PhimController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\PhimController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\PhimController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\PhimController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\PhimController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABwAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T16:44:12.572Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "LienHoanPhimController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\LienHoanPhimController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\LienHoanPhimController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\LienHoanPhimController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\LienHoanPhimController.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwCYAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-21T08:44:09.25Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "LichChieuController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\LichChieuController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\LichChieuController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\LichChieuController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\LichChieuController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwDAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-21T08:43:56.237Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "KhuyenMaiController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\KhuyenMaiController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\KhuyenMaiController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\KhuyenMaiController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\KhuyenMaiController.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAYwBIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-21T08:43:44.634Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAgwCAAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T16:43:46.466Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DatVeController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\DatVeController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\DatVeController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\DatVeController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\DatVeController.cs",
+              "ViewState": "AgIAACMBAAAAAAAAAAAowJcAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T12:57:48.432Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AdminPhimController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\AdminPhimController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\AdminPhimController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\AdminPhimController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\AdminPhimController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAP0AAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-21T06:37:11.318Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AdminNguoiDungController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\AdminNguoiDungController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\AdminNguoiDungController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\AdminNguoiDungController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\AdminNguoiDungController.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAowFMAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T06:15:05.4Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AdminLichChieuController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\AdminLichChieuController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\AdminLichChieuController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\AdminLichChieuController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\AdminLichChieuController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T06:14:03.38Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AdminHuyVeController.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\AdminHuyVeController.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Controllers\\AdminHuyVeController.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Controllers\\AdminHuyVeController.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Controllers\\AdminHuyVeController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAEsAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T05:51:18.024Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Services\\EmailService.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Services\\EmailService.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Services\\EmailService.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Services\\EmailService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T12:00:52.642Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Index.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Index.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Index.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T06:20:28.886Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Edit.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Edit.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Edit.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T08:50:34.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Delete.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Delete.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminNguoiDung\\Delete.cshtml",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAAAIUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T06:21:23.8Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Index.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Index.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Index.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T08:50:23.645Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Edit.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Edit.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Edit.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T08:50:16.236Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Delete.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Delete.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T06:26:39.243Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Create.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Create.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Create.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminLichChieu\\Create.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAAAwAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T08:50:21.47Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "YeuCauHuy.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminHuyVe\\YeuCauHuy.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminHuyVe\\YeuCauHuy.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminHuyVe\\YeuCauHuy.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminHuyVe\\YeuCauHuy.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAADoAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T08:51:50.817Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ThongKeVM.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\ThongKeVM.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Models\\ThongKeVM.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\ThongKeVM.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Models\\ThongKeVM.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T14:13:02.967Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "QuenMatKhauOTP.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\QuenMatKhauOTP.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Models\\QuenMatKhauOTP.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\QuenMatKhauOTP.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Models\\QuenMatKhauOTP.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T15:37:57.633Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Phim.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\Phim.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Models\\Phim.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\Phim.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Models\\Phim.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAowBIAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T17:08:44.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Ghe.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\Ghe.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Models\\Ghe.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\Ghe.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Models\\Ghe.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-21T07:11:05.088Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "CinemaDbContext.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\CinemaDbContext.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Models\\CinemaDbContext.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Models\\CinemaDbContext.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Models\\CinemaDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T10:59:03.497Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\appsettings.json",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\appsettings.json",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\appsettings.json",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-20T14:31:27.413Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Program.cs",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Program.cs",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Program.cs",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Program.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAqwDUAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T11:55:26.138Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\ThongKe\\Index.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\ThongKe\\Index.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\ThongKe\\Index.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\ThongKe\\Index.cshtml",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAAAHcAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T14:16:29.381Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "ThongTinCaNhan.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\ThongTinCaNhan.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\ThongTinCaNhan.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\ThongTinCaNhan.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\ThongTinCaNhan.cshtml",
+              "ViewState": "AgIAAIMCAAAAAAAAAAAAAMABAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T06:59:27.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "_DangKy.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\_DangKy.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\_DangKy.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\_DangKy.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\_DangKy.cshtml",
+              "ViewState": "AgIAABcBAAAAAAAAAAAAAMMAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T12:45:40.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAcCAAAAAAAAAAAAAAABAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T12:51:29.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Phim\\Details.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\Phim\\Details.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Phim\\Details.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\Phim\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T16:44:25.794Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "GiaVe.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Home\\GiaVe.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\Home\\GiaVe.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Home\\GiaVe.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\Home\\GiaVe.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T11:22:41.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "QuyDoiQua.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\QuyDoiQua.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\QuyDoiQua.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\QuyDoiQua.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\QuyDoiQua.cshtml",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T11:23:55.395Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "TheThanhVien.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\TheThanhVien.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\TheThanhVien.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\TheThanhVien.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\TheThanhVien.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T11:24:02.592Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "ChinhSach.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Home\\ChinhSach.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\Home\\ChinhSach.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Home\\ChinhSach.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\Home\\ChinhSach.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T09:24:30.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\Index.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\Index.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\Index.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T08:50:57.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\Edit.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\Edit.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\Edit.cshtml",
+              "ViewState": "AgIAAKsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T11:22:06.739Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "QuenMatKhau.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\QuenMatKhau.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\QuenMatKhau.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\QuenMatKhau.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\TaiKhoanND\\QuenMatKhau.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMYAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T11:55:48.256Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\Delete.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\Delete.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\Delete.cshtml",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAAABEAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T06:17:08.245Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\Create.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\Create.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\Create.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T08:50:46.054Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "_Form.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\_Form.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\_Form.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\AdminPhim\\_Form.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\AdminPhim\\_Form.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T08:50:39.622Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "ChonGhe.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\DatVe\\ChonGhe.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\DatVe\\ChonGhe.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\DatVe\\ChonGhe.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\DatVe\\ChonGhe.cshtml",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T13:16:35.919Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "ThanhToan.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\DatVe\\ThanhToan.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\DatVe\\ThanhToan.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\DatVe\\ThanhToan.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\DatVe\\ThanhToan.cshtml",
+              "ViewState": "AgIAAIsAAAAAAAAAAAAqwIMBAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T13:16:41.149Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "Do_An_Cuoi_Mon\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "D:\\B\u00E0i t\u1EADp\\b\u00E0i t\u00E2p code\\L\u1EADp tr\u00ECnh web\\10_Website r\u1EA1p chi\u1EBFu phim\\Do_An_Cuoi_Mon\\Do_An_Cuoi_Mon\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "Do_An_Cuoi_Mon\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T17:29:43.523Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

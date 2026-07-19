@@ -1,0 +1,183 @@
+﻿@model Do_An_Cuoi_Mon.Models.TinTuc
+@{
+    ViewData["Title"] = Model.TieuDe;
+    // Lấy tin liên quan từ ViewBag (đã set trong Controller)
+    var relatedList = ViewBag.TinLienQuan as List<Do_An_Cuoi_Mon.Models.TinTuc>;
+}
+
+@section Styles {
+    <style>
+        body {
+            background: #0d0d0d;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .detail-container {
+            padding: 50px 0;
+            min-height: 800px;
+        }
+
+        /* Main Content */
+        .news-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #e71a0f;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .news-meta {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .news-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+        }
+
+        .news-content {
+            line-height: 1.8;
+            font-size: 16px;
+            color: #e0e0e0;
+            text-align: justify;
+            white-space: pre-line; /* Giữ định dạng xuống dòng */
+        }
+
+        /* Sidebar Tin Liên Quan */
+        .sidebar-box {
+            background-color: #1a2029;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-left: 4px solid #e71a0f;
+            padding-left: 10px;
+        }
+
+        .related-item {
+            display: flex;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 15px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .related-item:last-child {
+                border-bottom: none;
+            }
+
+            .related-item:hover {
+                transform: translateX(5px);
+            }
+
+        .related-img {
+            width: 90px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .related-info h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .related-info span {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .btn-back {
+            border-color: #fff;
+            color: #fff;
+            border-radius: 20px;
+            padding: 8px 25px;
+            transition: 0.3s;
+        }
+
+            .btn-back:hover {
+                background: #fff;
+                color: #000;
+            }
+    </style>
+}
+
+<div class="detail-container">
+    <div class="container">
+        <div class="row">
+            <!-- CỘT TRÁI: NỘI DUNG (8 phần) -->
+            <div class="col-lg-8 mb-5">
+                <h1 class="news-title">@Model.TieuDe</h1>
+                <div class="news-meta">
+                    <i class="far fa-clock mr-2"></i> @(Model.NgayDang.HasValue? Model.NgayDang.Value.ToString("dd/MM/yyyy HH:mm") : "")
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                {
+                    <!-- Lưu ý đường dẫn ảnh: Có thể là ~/assets/images/ hoặc ~/images/ tùy cấu trúc folder -->
+                    <img src="~/images/@Model.HinhAnh" class="news-image" alt="@Model.TieuDe" />
+                }
+
+                <div class="news-content">
+                    @Html.Raw(Model.NoiDung ?? Model.TomTat)
+                </div>
+
+                <div class="mt-5">
+                    <a href="@Url.Action("Index", "TinTuc")" class="btn btn-outline-light btn-back">
+                        <i class="fas fa-arrow-left mr-2"></i> Quay lại danh sách
+                    </a>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: TIN LIÊN QUAN (4 phần) -->
+            <div class="col-lg-4">
+                <div class="sidebar-box">
+                    <h3 class="sidebar-title">Tin tức khác</h3>
+                    @if (relatedList != null && relatedList.Count > 0)
+                    {
+                        foreach (var item in relatedList)
+                        {
+                            <a href="@Url.Action("Details", "TinTuc", new { id = item.Id })" class="related-item">
+                                <img src="~/images/@item.HinhAnh" class="related-img" alt="@item.TieuDe">
+                                <div class="related-info">
+                                    <h5>@item.TieuDe</h5>
+                                    <span><i class="far fa-calendar-alt"></i> @(item.NgayDang?.ToString("dd/MM/yyyy"))</span>
+                                </div>
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted small">Không có tin tức liên quan.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

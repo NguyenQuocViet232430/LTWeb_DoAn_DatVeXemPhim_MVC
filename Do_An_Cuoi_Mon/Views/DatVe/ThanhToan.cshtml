@@ -1,0 +1,411 @@
+﻿@{
+    ViewData["Title"] = "Thanh toán";
+    var lichChieu = ViewBag.LichChieu as Do_An_Cuoi_Mon.Models.LichChieu;
+    var danhSachGhe = ViewBag.DanhSachGhe as string;
+    var tongTien = (decimal)ViewBag.TongTien;
+    var soLuongGhe = danhSachGhe.Split(',').Length;
+}
+
+@section Styles {
+    <style>
+        body {
+            background-color: #121212;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .payment-container {
+            padding: 40px 0;
+            min-height: 800px;
+        }
+
+        /* Card Styles */
+        .card-dark {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        .card-header-custom {
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        /* Movie Info */
+        .movie-info p {
+            margin-bottom: 8px;
+            font-size: 15px;
+            color: #ccc;
+        }
+
+        .movie-info strong {
+            color: #fff;
+            font-weight: 600;
+            width: 120px;
+            display: inline-block;
+        }
+
+        .highlight-text {
+            color: #f56a2c;
+            font-weight: bold;
+        }
+
+        /* Custom Table */
+        .table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            color: #fff;
+        }
+
+            .table-custom th {
+                text-align: left;
+                padding: 12px;
+                background-color: #2a2a2a;
+                border-bottom: 1px solid #444;
+                font-weight: 600;
+            }
+
+            .table-custom td {
+                padding: 12px;
+                border-bottom: 1px solid #333;
+                vertical-align: middle;
+            }
+
+            .table-custom .price-col {
+                text-align: right;
+                color: #f56a2c;
+                font-weight: bold;
+            }
+
+        /* Payment Methods (Right Column) */
+        .payment-method-item {
+            display: block;
+            position: relative;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+            .payment-method-item input {
+                position: absolute;
+                opacity: 0;
+            }
+
+        .method-box {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            background-color: #252525;
+            transition: all 0.2s;
+        }
+
+            .method-box img {
+                height: 30px;
+                width: 30px;
+                object-fit: contain;
+                margin-right: 15px;
+            }
+        /* Khi chọn radio thì đổi màu viền */
+        .payment-method-item input:checked + .method-box {
+            border-color: #f56a2c;
+            background-color: #2e231e;
+        }
+
+        /* Cost Section */
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #ccc;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+            font-size: 18px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .total-price {
+            color: #f56a2c;
+            font-size: 22px;
+        }
+
+        /* Buttons */
+        .btn-pay-now {
+            background-color: #f56a2c;
+            color: #fff;
+            width: 100%;
+            padding: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+            .btn-pay-now:hover {
+                background-color: #d9531e;
+                color: #fff;
+            }
+
+        .btn-back-custom {
+            background-color: #333;
+            color: #ccc;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 10px;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+        }
+
+            .btn-back-custom:hover {
+                background-color: #444;
+                color: #fff;
+            }
+
+        .warning-note {
+            color: #d3622e;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+    </style>
+}
+
+<div class="payment-container">
+    <div class="container">
+        <div class="row">
+
+            <!-- CỘT TRÁI (70%) -->
+            <div class="col-lg-8">
+                <!-- Card 1: Thông tin vé -->
+                <div class="card-dark">
+                    <div class="card-header-custom">Thông tin vé xem phim</div>
+                    <div class="row movie-info">
+                        <div class="col-md-4">
+                            <img src="~/images/@lichChieu.Phim.HinhAnh" class="img-fluid rounded" style="width: 100%; max-height: 320px; object-fit: cover;">
+                        </div>
+                        <div class="col-md-8">
+                            <h3 class="text-white mb-3 font-weight-bold">@lichChieu.Phim.TenPhim</h3>
+                            <p><strong>Rạp:</strong> Trung tâm Chiếu phim Quốc gia</p>
+                            <p>
+                                <strong>Ngày giờ:</strong>
+                                <span class="highlight-text">@lichChieu.GioChieu.ToString(@"hh\:mm")</span> -
+                                <span>@lichChieu.NgayChieu.ToString("dd/MM/yyyy")</span>
+                            </p>
+                            <p><strong>Phòng chiếu:</strong> @lichChieu.PhongChieu.TenPhong</p>
+                            <p><strong>Định dạng:</strong> @lichChieu.Phim.LoaiPhim</p>
+                            <p><strong>Ghế:</strong> <span class="highlight-text" style="font-size: 18px;">@danhSachGhe</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Bảng tính tiền -->
+                <div class="card-dark">
+                    <div class="card-header-custom">Thông tin thanh toán</div>
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>Danh mục</th>
+                                <th class="text-center">Số lượng</th>
+                                <th class="text-right">Tổng tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Vé xem phim</td>
+                                <td class="text-center">@soLuongGhe</td>
+                                <td class="price-col">@tongTien.ToString("#,##0") đ</td>
+                            </tr>
+                            <!-- Bạn có thể thêm hàng Combo bắp nước ở đây nếu có -->
+                        </tbody>
+                    </table>
+                    <div class="text-end mt-3">
+                        <span>Tổng cộng: <b class="text-danger" style="font-size: 20px;">@tongTien.ToString("#,##0") đ</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI (30%) -->
+            <div class="col-lg-4">
+                <div class="card-dark">
+                    <div class="card-header-custom">Phương thức thanh toán</div>
+
+                    <!-- Radio 1: VietQR -->
+                    <label class="payment-method-item">
+                        <input type="radio" name="payment" value="VietQR" checked>
+                        <div class="method-box">
+                            <!-- Đảm bảo bạn có ảnh này trong folder images -->
+                            <img src="~/images/vietqr.webp" alt="VietQR">
+                            <span>VietQR</span>
+                        </div>
+                    </label>
+
+                    <!-- Radio 2: VNPAY -->
+                    <label class="payment-method-item">
+                        <input type="radio" name="payment" value="VNPAY">
+                        <div class="method-box">
+                            <img src="~/images/vnpay.svg" alt="VNPAY">
+                            <span>VNPAY</span>
+                        </div>
+                    </label>
+
+                    <!-- Radio 3: Viettel Money -->
+                    <label class="payment-method-item">
+                        <input type="radio" name="payment" value="ViettelMoney">
+                        <div class="method-box">
+                            <img src="~/images/viettel1.webp" alt="Viettel Money">
+                            <span>Viettel Money</span>
+                        </div>
+                    </label>
+
+                    <!-- Phần Chi phí -->
+                    <h4 style="margin-top: 30px; border-bottom: 1px dashed #444; padding-bottom: 10px;">Chi phí</h4>
+
+                    <div class="cost-row">
+                        <span>Thanh toán</span>
+                        <span>@tongTien.ToString("#,##0") đ</span>
+                    </div>
+                    <div class="cost-row">
+                        <span>Phí</span>
+                        <span>0 đ</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tổng cộng</span>
+                        <span class="total-price">@tongTien.ToString("#,##0") đ</span>
+                    </div>
+
+                    <!-- Nút bấm -->
+                    <button class="btn-pay-now" onclick="processPayment()">Thanh toán</button>
+
+                    <a href="javascript:history.back()" class="btn-back-custom">Quay lại</a>
+
+                    <p class="warning-note">
+                        Lưu ý: Không mua vé cho trẻ em dưới 13 tuổi đối với các suất chiếu kết thúc sau 22h00 và dưới 16 tuổi sau 23h00.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        function processPayment() {
+            // 1. Lấy phương thức
+            var paymentMethod = $('input[name="payment"]:checked').val();
+
+            // 2. Loading
+            Swal.fire({
+                title: 'Đang xử lý...',
+                html: 'Vui lòng không tắt trình duyệt.',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading() },
+                background: '#1e1e1e',
+                color: '#fff'
+            });
+
+            // 3. Gọi Ajax về Controller
+            $.ajax({
+                url: '@Url.Action("XuLyThanhToan", "DatVe")',
+                type: 'POST',
+                data: {
+                    lichChieuId: @lichChieu.Id,
+                    danhSachGhe: '@danhSachGhe',
+                    tongTien: @tongTien,
+                    phuongThuc: paymentMethod
+                },
+                success: function (res) {
+                    Swal.close(); // Tắt loading
+
+                    if (res.success) {
+                        // --- THÀNH CÔNG - CHUYỂN SANG TAB LỊCH SỬ ---
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Thanh toán thành công!',
+                            html: 'Vé đã được lưu vào lịch sử của bạn.<br>Chúc bạn xem phim vui vẻ! 🎬',
+                            confirmButtonText: 'Xem vé ngay',
+                            showCancelButton: true,
+                            cancelButtonText: 'Về trang chủ',
+                            confirmButtonColor: '#e71a0f',
+                            cancelButtonColor: '#666',
+                            background: '#1e1e1e',
+                            color: '#fff'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                // Chuyển đến tab Lịch sử mua vé
+                                window.location.href = '@Url.Action("ThongTinCaNhan", "TaiKhoanND")#pills-history';
+                            } else {
+                                // Về trang chủ
+                                window.location.href = '@Url.Action("Index", "Home")';
+                            }
+                        });
+                    }
+                    else if (res.requireLogin) {
+                        // --- CHƯA ĐĂNG NHẬP ---
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Yêu cầu đăng nhập',
+                            text: 'Bạn cần đăng nhập để hoàn tất thanh toán.',
+                            confirmButtonText: 'Đăng nhập ngay',
+                            showCancelButton: true,
+                            cancelButtonText: 'Hủy',
+                            confirmButtonColor: '#e71a0f',
+                            background: '#1e1e1e',
+                            color: '#fff'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                if (typeof openDangNhap === "function") {
+                                    openDangNhap();
+                                } else {
+                                    alert("Vui lòng bấm nút Đăng nhập ở góc trên.");
+                                }
+                            }
+                        });
+                    }
+                    else {
+                        // --- LỖI KHÁC ---
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Lỗi',
+                            text: res.message || 'Đã xảy ra lỗi trong quá trình thanh toán.',
+                            background: '#1e1e1e',
+                            color: '#fff'
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    Swal.close();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi kết nối',
+                        text: 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.',
+                        background: '#1e1e1e',
+                        color: '#fff'
+                    });
+                }
+            });
+        }
+    </script>
+}

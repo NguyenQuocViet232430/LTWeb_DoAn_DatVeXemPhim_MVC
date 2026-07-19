@@ -1,0 +1,287 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+    var phimDangChieu = ViewBag.PhimDangChieu as List<Do_An_Cuoi_Mon.Models.Phim>;
+    var phimLienHoan = ViewBag.LienHoanPhim as List<Do_An_Cuoi_Mon.Models.Phim>;
+    var phimSapChieu = ViewBag.PhimSapChieu as List<Do_An_Cuoi_Mon.Models.Phim>;
+    var khuyenMai = ViewBag.KhuyenMai as List<Do_An_Cuoi_Mon.Models.KhuyenMai>;
+    var tinTuc = ViewBag.TinTuc as List<Do_An_Cuoi_Mon.Models.TinTuc>;
+}
+
+@section Styles {
+    <style>
+        /* Nền tối chủ đạo */
+        body {
+            background-color: #0f171e;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Tiêu đề section */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+        }
+
+        .dot-red {
+            color: #e71a0f;
+            font-size: 12px;
+            margin-right: 10px;
+            transform: scale(1.5);
+        }
+
+        .view-all {
+            color: #ccc;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+
+            .view-all:hover {
+                color: #fff;
+            }
+
+        /* Card Phim */
+        .movie-card {
+            background: transparent;
+            border: none;
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+
+            .movie-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .movie-poster {
+            width: 100%;
+            height: 320px; /* Chiều cao cố định cho poster */
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .movie-info {
+            margin-top: 10px;
+        }
+
+        .movie-meta {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .movie-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+
+            .movie-name:hover {
+                color: #e71a0f;
+            }
+
+        /* Card Sidebar (Khuyến mãi & Sự kiện) */
+        .promo-card img, .event-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .promo-card:hover img, .event-card:hover img {
+            border-color: #e71a0f;
+            opacity: 0.9;
+        }
+
+        /* Nút mũi tên đậm và to hơn */
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 4rem; /* Tăng kích thước chiều ngang */
+            height: 4rem; /* Tăng kích thước chiều dọc */
+            background-size: 100%, 100%; /* Đảm bảo icon phủ kín */
+            filter: drop-shadow(0px 0px 5px rgba(0,0,0,0.8)); /* Thêm bóng đen để nổi trên nền sáng */
+        }
+
+        /* Làm cho vùng bấm nút luôn hiển thị rõ (không bị mờ đi khi không hover) */
+        .carousel-control-prev,
+        .carousel-control-next {
+            opacity: 0.8; /* Độ mờ mặc định */
+            width: 10%; /* Vùng bấm rộng hơn */
+        }
+
+            /* Khi di chuột vào thì sáng rõ hoàn toàn */
+            .carousel-control-prev:hover,
+            .carousel-control-next:hover {
+                opacity: 1;
+            }
+    </style>
+}
+
+<!-- 1. BANNER CAROUSEL -->
+<div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="1"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/images/0017307.webp" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Banner 1">
+        </div>
+        <div class="carousel-item">
+            <img src="~/images/0017834.webp" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Banner 2">
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<div class="container">
+    <div class="row">
+
+        <!-- CỘT TRÁI (9 Phần): DANH SÁCH PHIM -->
+        <div class="col-lg-9">
+
+            <!-- SECTION 1: PHIM ĐANG CHIẾU -->
+            <div class="section-header">
+                <div class="section-title"><i class="fas fa-circle dot-red"></i> Phim đang chiếu</div>
+                <a href="@Url.Action("Index", "LichChieu")" class="view-all">Xem tất cả</a>
+            </div>
+            <div class="row">
+                @if (phimDangChieu != null)
+                {
+                    foreach (var item in phimDangChieu)
+                    {
+                        <div class="col-md-3 col-6">
+                            <div class="movie-card">
+                                <a href="@Url.Action("Details", "Phim", new { id = item.Id })" class="text-decoration-none">
+                                    <img src="~/images/@item.HinhAnh" class="movie-poster" alt="@item.TenPhim">
+                                    <div class="movie-info">
+                                        <div class="movie-meta">
+                                            @item.TheLoai | @(item.NgayKhoiChieu.HasValue? item.NgayKhoiChieu.Value.ToString("dd/MM/yyyy") : "Sắp chiếu")
+                                        </div>
+                                        <h5 class="movie-name" title="@item.TenPhim">@item.TenPhim</h5>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+            <!-- SECTION 2: LIÊN HOAN PHIM (Giống hình bạn gửi) -->
+            <div class="section-header">
+                <div class="section-title"><i class="fas fa-circle dot-red"></i> Liên hoan phim, Tuần phim</div>
+                <a href="@Url.Action("Index", "LienHoanPhim")" class="view-all">Xem tất cả</a>
+            </div>
+            <div class="row">
+                @if (phimLienHoan != null)
+                {
+                    foreach (var item in phimLienHoan)
+                    {
+                        <div class="col-md-3 col-6">
+                            <div class="movie-card">
+                                <a href="@Url.Action("Details", "Phim", new { id = item.Id })" class="text-decoration-none">
+                                    <img src="~/images/@item.HinhAnh" class="movie-poster" alt="@item.TenPhim">
+                                    <div class="movie-info">
+                                        <div class="movie-meta">Phim liên hoan</div>
+                                        <h5 class="movie-name" title="@item.TenPhim">@item.TenPhim</h5>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+            <!-- SECTION 3: PHIM SẮP CHIẾU -->
+            <div class="section-header">
+                <div class="section-title"><i class="fas fa-circle dot-red"></i> Phim sắp chiếu</div>
+                <a href="#" class="view-all">Xem tất cả</a>
+            </div>
+            <div class="row">
+                @if (phimSapChieu != null)
+                {
+                    foreach (var item in phimSapChieu)
+                    {
+                        <div class="col-md-3 col-6">
+                            <div class="movie-card">
+                                <a href="@Url.Action("Details", "Phim", new { id = item.Id })" class="text-decoration-none">
+                                    <img src="~/images/@item.HinhAnh" class="movie-poster" style="opacity: 0.8" alt="@item.TenPhim">
+                                    <div class="movie-info">
+                                        <div class="movie-meta">
+                                            Dự kiến: @(item.NgayKhoiChieu.HasValue? item.NgayKhoiChieu.Value.ToString("dd/MM") : "TBA")
+                                        </div>
+                                        <h5 class="movie-name" title="@item.TenPhim">@item.TenPhim</h5>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+        </div>
+
+        <!-- CỘT PHẢI (3 Phần): SIDEBAR -->
+        <div class="col-lg-3">
+
+            <!-- KHUYẾN MÃI -->
+            <div class="section-header" style="margin-top: 40px;">
+                <div class="section-title">Khuyến mãi</div>
+                <a href="@Url.Action("Index", "KhuyenMai")" class="view-all">Xem tất cả</a>
+            </div>
+            <div class="sidebar-list">
+                @if (khuyenMai != null)
+                {
+                    foreach (var item in khuyenMai)
+                    {
+                        <a href="@Url.Action("Details", "KhuyenMai", new { id = item.Id })" class="promo-card d-block">
+                            <!-- Chú ý đường dẫn ảnh assets -->
+                            <img src="~/images/@item.HinhAnh" alt="@item.TieuDe">
+                        </a>
+                    }
+                }
+            </div>
+
+            <!-- SỰ KIỆN -->
+            <div class="section-header" style="margin-top: 40px;">
+                <div class="section-title">Sự kiện</div>
+                <a href="@Url.Action("Index", "TinTuc")" class="view-all">Xem tất cả</a>
+            </div>
+            <div class="sidebar-list">
+                @if (tinTuc != null)
+                {
+                    foreach (var item in tinTuc)
+                    {
+                        <a href="@Url.Action("Details", "TinTuc", new { id = item.Id })" class="event-card d-block">
+                            <img src="~/images/@item.HinhAnh" alt="@item.TieuDe">
+                        </a>
+                    }
+                }
+            </div>
+
+        </div>
+    </div>
+</div>

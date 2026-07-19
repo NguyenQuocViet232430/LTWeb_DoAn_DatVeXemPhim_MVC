@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Do_An_Cuoi_Mon.Models.Phim>
+@{
+    ViewData["Title"] = "Liên hoan phim, Tuần phim";
+}
+
+<!-- BANNER -->
+<div class="lhp-banner mb-4">
+    <img src="~/images/banner-lhp.jpg" class="w-100" alt="Liên hoan phim">
+</div>
+
+<div class="container movie-section mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="section-dot">●</span>
+            <span class="section-title">Liên hoan phim, Tuần phim</span>
+        </div>
+        <span></span>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <div class="movie-list">
+        @if (Model != null)
+        {
+            foreach (var phim in Model)
+            {
+                <a href="@Url.Action("Details", "Phim", new { id = phim.Id })" class="text-decoration-none">
+                    <div class="card-movie d-inline-block m-2" style="width: 180px;">
+                        <img src="~/images/@phim.HinhAnh"
+                             class="card-img-top"
+                             style="height: 270px; object-fit: cover;">
+
+                        <div class="card-body">
+                            <p class="text-white font-weight-bold mb-1">
+                                @(phim.NgayKhoiChieu?.ToString("dd-MM-yyyy") ?? "Đang cập nhật")
+                            </p>
+                            <h6 class="text-white text-truncate">@phim.TenPhim</h6>
+                        </div>
+                    </div>
+                </a>
+            }
+        }
+    </div>
+</div>

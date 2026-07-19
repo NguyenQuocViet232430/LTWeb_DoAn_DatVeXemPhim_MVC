@@ -1,0 +1,114 @@
+﻿@{
+    ViewData["Title"] = "Giá vé";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Gia_ve.css">
+    <style>
+        .pricing-container {
+            background-color: #0f141b;
+            color: #fff;
+            padding: 40px 0;
+        }
+
+        .pricing-title {
+            font-size: 32px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #e71a0f;
+            margin-bottom: 10px;
+            text-align: center;
+            border-bottom: 2px solid #e71a0f;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .pricing-subtitle {
+            font-size: 16px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-style: italic;
+            color: #ccc;
+        }
+
+        .pricing-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 20px;
+            border: 1px solid #444;
+            border-radius: 8px;
+        }
+
+        .note-box {
+            background: #1a2029;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 4px solid #e71a0f;
+        }
+
+        .note-item {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+    </style>
+}
+
+<div class="pricing-container">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="pricing-title">BẢNG GIÁ VÉ</div>
+            <div class="pricing-subtitle">(Áp dụng từ ngày 01/06/2023)</div>
+        </div>
+
+        <!-- Ảnh bảng giá 1 -->
+        <img src="~/images/giave1.jpg" alt="Bảng giá vé 2D" class="pricing-image">
+        <p class="text-warning font-weight-bold text-center mb-5">
+            *Đối với phim có thời lượng từ 150 phút trở lên: phụ thu 10.000 VNĐ / vé
+        </p>
+
+        <!-- Ảnh bảng giá 2 -->
+        <img src="~/images/giave2.jpg" alt="Bảng giá vé 3D" class="pricing-image">
+        <p class="text-warning font-weight-bold text-center mb-5">
+            *Đổi vé phim có thời lượng từ 150 phút trước giờ chiếu: phụ thu 10,000 VNĐ/vé
+        </p>
+
+        <!-- Quy định chi tiết -->
+        <div class="note-box">
+            <h4 class="text-white mb-3">Quy định & Chính sách ưu đãi</h4>
+
+            <div class="note-item">
+                <b class="text-info">1. Đối tượng khán giả ưu tiên:</b>
+                <ul>
+                    <li>Trẻ em (dưới 16 tuổi), người cao tuổi (trên 60 tuổi).</li>
+                    <li>Người có công với cách mạng, người có hoàn cảnh khó khăn.</li>
+                    <li>Người khuyết tật.</li>
+                </ul>
+                <i>* Yêu cầu xuất trình giấy tờ chứng minh (CCCD, Thẻ HSSV, Giấy xác nhận...) khi mua vé tại quầy.</i>
+            </div>
+
+            <div class="note-item mt-3">
+                <b class="text-info">2. Ưu đãi đặc biệt cho HSSV (U22):</b>
+                <p>Đồng giá <b>55.000đ/vé 2D</b> cho tất cả các suất chiếu từ Thứ 2 đến Thứ 6.</p>
+                <i>(Chỉ áp dụng mua trực tiếp tại quầy, mỗi thẻ mua được 1 vé/ngày).</i>
+            </div>
+
+            <div class="note-item mt-3">
+                <b class="text-danger">3. Quy định độ tuổi (Bắt buộc):</b>
+                <p>Khán giả nghiêm túc thực hiện xem phim đúng độ tuổi theo phân loại: P, K, T13, T16, T18, C.</p>
+                <p>Không bán vé cho trẻ em dưới 13 tuổi với suất chiếu sau 22h00 và dưới 16 tuổi với suất chiếu sau 23h00.</p>
+            </div>
+
+            <div class="note-item mt-3">
+                <b class="text-info">4. Giá vé ngày Lễ, Tết:</b>
+                <p>Áp dụng cho các ngày: Tết Nguyên Đán, 10/3 AL, 30/4, 1/5, 2/9, 14/2, 8/3, 24/12 và các ngày nghỉ bù.</p>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <p><i>Liên hệ mua vé tập thể, hợp đồng: <b>(024) 3514 8647</b></i></p>
+            <p><i>Thuê phòng hội nghị, sự kiện: <b>(024) 3514 2856</b></i></p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+﻿@model List<Do_An_Cuoi_Mon.Models.DatVe>
+@{
+    ViewData["Title"] = "Duyệt yêu cầu hủy vé";
+}
+
+<div class="container mt-4" style="min-height: 800px;">
+    <h3 class="text-warning mb-4">📩 YÊU CẦU HỦY VÉ TỪ KHÁCH HÀNG</h3>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Info"] != null)
+    {
+        <div class="alert alert-info">@TempData["Info"]</div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-dark table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th>Mã vé</th>
+                    <th>Khách hàng</th>
+                    <th>Phim / Suất chiếu</th>
+                    <th>Lý do hủy</th>
+                    <th>Ngày yêu cầu</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>#@item.Id</td>
+                        <td>
+                            @item.NguoiDung?.HoTen<br />
+                            <small class="text-muted">@item.NguoiDung?.SoDienThoai</small>
+                        </td>
+                        <td>
+                            <span class="text-warning">@item.LichChieu?.Phim?.TenPhim</span><br />
+                            <small>@item.LichChieu?.NgayChieu.ToString("dd/MM") - @item.LichChieu?.GioChieu</small>
+                        </td>
+                        <td style="max-width: 250px;">
+                            <div class="p-2 bg-secondary rounded text-white">
+                                <em>"@item.LyDoHuy"</em>
+                            </div>
+                        </td>
+                        <td>@item.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <form asp-action="DuyetHuy" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@item.Id" />
+
+                                <button type="submit" name="dongY" value="true"
+                                        class="btn btn-success btn-sm me-2"
+                                        onclick="return confirm('Bạn chắc chắn muốn ĐỒNG Ý hủy vé này? Điểm sẽ được hoàn lại.')">
+                                    ✅ Đồng ý
+                                </button>
+
+                                <button type="submit" name="dongY" value="false"
+                                        class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Bạn muốn TỪ CHỐI hủy vé này?')">
+                                    ❌ Từ chối
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 text-muted">
+            <i class="fas fa-check-circle fa-3x mb-3"></i>
+            <p>Hiện không có yêu cầu hủy vé nào.</p>
+        </div>
+    }
+</div>

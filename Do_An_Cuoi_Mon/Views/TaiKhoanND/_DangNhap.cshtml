@@ -1,0 +1,258 @@
+﻿<style>
+    /* Card */
+    .login-card {
+        background: linear-gradient(180deg, #0b1120, #020617);
+        color: #fff;
+        border-radius: 18px;
+        box-shadow: 0 20px 40px rgba(0,0,0,.5);
+    }
+
+    /* Input */
+    .input-dark {
+        background: #020617;
+        border: 1px solid #1e293b;
+        color: #fff;
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+        .input-dark::placeholder {
+            color: #64748b;
+        }
+
+        .input-dark:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,.25);
+        }
+
+    /* Toggle password */
+    .toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 38px;
+        cursor: pointer;
+        color: #94a3b8;
+        transition: .2s;
+    }
+
+        .toggle-password:hover {
+            color: #22d3ee;
+        }
+
+    /* Error */
+    .error-text {
+        color: #f87171;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    /* Gradient text */
+    .text-gradient {
+        background: linear-gradient(90deg, #6366f1, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Button */
+    .btn-gradient {
+        background: linear-gradient(90deg, #6366f1, #22d3ee);
+        color: #fff;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 12px;
+        border: none;
+        position: relative;
+    }
+
+        .btn-gradient:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+        }
+
+    /* Link */
+    .link-gradient {
+        color: #22d3ee;
+        text-decoration: none;
+    }
+
+        .link-gradient:hover {
+            text-decoration: underline;
+        }
+
+
+
+
+</style>
+<div class="modal fade" id="modalDangNhap" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content login-card">
+
+            <!-- Header -->
+            <div class="modal-header border-0">
+                <h4 class="fw-bold text-gradient">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
+                </h4>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <form id="formDangNhap">
+
+                    <!-- Email -->
+                    <div class="mt-2">
+                        <label class="form-label">
+                            <i class="bi bi-envelope me-1"></i>Email
+                        </label>
+                        <input type="text"
+                               class="form-control input-dark"
+                               id="emailLogin"
+                               name="Email"
+                               placeholder="example@email.com">
+                        <div id="errEmailLogin" class="error-text"></div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mt-3 position-relative">
+                        <label class="form-label">
+                            <i class="bi bi-lock me-1"></i>Mật khẩu
+                        </label>
+
+                        <input type="password"
+                               class="form-control input-dark pe-5"
+                               id="mkLogin"
+                               name="MatKhau"
+                               placeholder="••••••••">
+
+                        <!-- Toggle eye -->
+                        <span class="toggle-password" onclick="togglePassword('mkLogin', this)">
+                            <i class="bi bi-eye"></i>
+                        </span>
+
+                        <div id="errMKLogin" class="error-text"></div>
+                    </div>
+
+                    <div class="text-end mt-2 mb-3">
+                        <a href="/TaiKhoanND/QuenMatKhau" class="text-decoration-none">
+                            <i class="bi bi-question-circle"></i> Quên mật khẩu?
+                        </a>
+                    </div>
+
+                    <!-- Button -->
+                    <button type="submit" class="btn btn-gradient w-100 mt-3" id="btnDangNhap">
+                        <span class="btn-text">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập
+                        </span>
+                        <span class="spinner-border spinner-border-sm d-none" id="loginSpinner"></span>
+                    </button>
+
+                    <div class="text-center mt-4 small">
+                        Chưa có tài khoản?
+                        <a href="#" onclick="switchToDangKy()" class="link-gradient">
+                            Đăng ký ngay
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    function isEmail(email) {
+    return /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(email);
+}
+
+const form = document.getElementById("formDangNhap");
+const btn = document.getElementById("btnDangNhap");
+const spinner = document.getElementById("loginSpinner");
+const btnText = btn.querySelector(".btn-text");
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let email = document.getElementById("emailLogin").value.trim();
+    let mk = document.getElementById("mkLogin").value.trim();
+
+    document.getElementById("errEmailLogin").innerText = "";
+    document.getElementById("errMKLogin").innerText = "";
+
+    let ok = true;
+
+    if (!email) {
+        document.getElementById("errEmailLogin").innerText = "Vui lòng nhập email";
+        ok = false;
+    } else if (!isEmail(email)) {
+        document.getElementById("errEmailLogin").innerText = "Email không hợp lệ";
+        ok = false;
+    }
+
+    if (!mk) {
+        document.getElementById("errMKLogin").innerText = "Vui lòng nhập mật khẩu";
+        ok = false;
+    } else if (mk.length < 6) {
+        document.getElementById("errMKLogin").innerText = "Mật khẩu ít nhất 6 ký tự";
+        ok = false;
+    }
+
+    // ❌ SAI → KHÔNG HIỆN LOADING
+    if (!ok) return;
+
+    // ✅ CHỈ HIỆN LOADING KHI OK
+    btn.disabled = true;
+    btnText.classList.add("d-none");
+    spinner.classList.remove("d-none");
+
+    fetch("/TaiKhoanND/DangNhap", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ email: email, matKhau: mk })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            bootstrap.Modal.getInstance(
+                document.getElementById('modalDangNhap')
+            ).hide();
+
+            alert("Đăng nhập thành công! Chào " + data.hoTen);
+            location.reload();
+        } else {
+            document.getElementById("errEmailLogin").innerText = data.message;
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Có lỗi xảy ra, vui lòng thử lại");
+    })
+    .finally(() => {
+        // ✅ LUÔN TẮT LOADING
+        btn.disabled = false;
+        btnText.classList.remove("d-none");
+        spinner.classList.add("d-none");
+    });
+});
+
+function switchToDangKy() {
+    bootstrap.Modal.getInstance(
+        document.getElementById('modalDangNhap')
+    ).hide();
+
+    setTimeout(() => openDangKy(), 300);
+}
+
+function togglePassword(inputId, el) {
+    const input = document.getElementById(inputId);
+    const icon = el.querySelector("i");
+
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.replace("bi-eye", "bi-eye-slash");
+    } else {
+        input.type = "password";
+        icon.classList.replace("bi-eye-slash", "bi-eye");
+    }
+}
+</script>

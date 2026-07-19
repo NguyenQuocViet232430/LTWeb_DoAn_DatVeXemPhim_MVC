@@ -1,0 +1,137 @@
+ body {
+    background-color: black;
+    color: white;
+  }
+ .container {
+  width: 100%;
+  height: 100%;
+  padding-right: 12px;
+  padding-left: 12px;
+  margin-right: auto;
+  margin-left: auto;
+  max-width: 1240px; /* hoặc 960px tùy theo kích thước màn hình */
+}
+
+
+body .row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.section-title {
+  text-align: center;
+}
+
+.inner-title{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom:20px ;
+        margin-top: 20px;
+}
+.inner-title h3{
+  font-size: 30px;
+}
+.inner-content{
+  margin-bottom: 20px;
+}
+.inner-content h3{
+    text-transform: uppercase; /* chữ hoa toàn bộ */
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.inner-content p{
+      margin-bottom: 0; /* xoá margin dưới */
+    color: white;
+    font-size: 15px;
+}
+.inner-map iframe{
+    width: 100%;
+    height:480px;
+}
+@media (max-width: 980px) {
+  .inner-map iframe{
+    width: 100%;
+    height:200px;
+}
+}
+
+
+/* footer */
+footer .footer-links a {
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+footer .footer-links a:hover {
+    color: #ff4500;
+}
+
+footer .social-icons img {
+    margin: 0 5px;
+}
+
+footer .contact-info {
+    margin-top: 10px;
+}
+
+footer .copyright {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* Footer styles */
+footer {
+    background-color: black;
+    padding: 20px 0;
+    text-align: center;
+    color: #fff;
+    font-size: 14px;
+    width: 100%; /* Đảm bảo footer trải rộng toàn màn hình */
+}
+
+    footer .footer-links a {
+        color: #fff;
+        margin: 0 15px;
+        text-decoration: none;
+    }
+
+        footer .footer-links a:hover {
+            color: #ff4500;
+        }
+
+    footer .social-icons img {
+        margin: 0 5px;
+    }
+
+    footer .contact-info {
+        margin-top: 10px;
+    }
+
+    footer .copyright {
+        margin-top: 10px;
+        font-size: 12px;
+    }
+/* Endfooter */
+
+.header .inner-wrap i {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  .header .inner-wrap ul {
+    display: none;
+  }
+
+  .header .inner-wrap .inner-login {
+    display: none;
+  }
+
+  .header .inner-wrap i {
+    display: block;
+  }
+}
+

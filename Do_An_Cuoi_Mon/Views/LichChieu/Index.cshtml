@@ -1,0 +1,228 @@
+﻿@model List<Do_An_Cuoi_Mon.Models.Phim>
+@{
+    ViewData["Title"] = "Lịch chiếu phim";
+    var danhSachNgay = ViewBag.DanhSachNgay as List<DateTime>;
+    var ngayChon = (DateTime)ViewBag.NgayChon;
+}
+
+@section Styles {
+    <style>
+        body {
+            background-color: #0f171e;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: #e71a0f;
+            text-transform: uppercase;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        /* Date Selector */
+        .date-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .date-item {
+            background-color: #1a2029;
+            color: #aaa;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            min-width: 90px;
+            transition: all 0.3s;
+        }
+
+            .date-item:hover {
+                border-color: #e71a0f;
+                color: #fff;
+            }
+
+            .date-item.active {
+                background-color: #e71a0f;
+                color: #fff;
+                border-color: #e71a0f;
+                transform: scale(1.05);
+                box-shadow: 0 0 15px rgba(231, 26, 15, 0.4);
+            }
+
+        .day-num {
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+            line-height: 1;
+        }
+
+        .day-text {
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        /* Movie List */
+        .movie-item {
+            background-color: #151f28;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 25px;
+            border: 1px solid #333;
+        }
+
+        .poster-img {
+            width: 150px;
+            height: 225px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .movie-content h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+            .movie-content h3 a {
+                color: #fff;
+                text-decoration: none;
+            }
+
+                .movie-content h3 a:hover {
+                    color: #e71a0f;
+                }
+
+        .movie-meta {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .badge-age {
+            background-color: #f39c12;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .time-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .time-btn {
+            background-color: #252e3a;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+            .time-btn:hover {
+                background-color: #e71a0f;
+                border-color: #e71a0f;
+                color: #fff;
+            }
+
+        @@media (max-width: 768px) {
+            .movie-item {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .time-list {
+                justify-content: center;
+            }
+        }
+    </style>
+}
+
+<div class="container">
+    <h2 class="page-heading">Lịch Chiếu Phim</h2>
+
+    <!-- 1. Chọn Ngày -->
+    <div class="date-bar">
+        @foreach (var d in danhSachNgay)
+        {
+            <a href="@Url.Action("Index", "LichChieu", new { date = d.ToString("yyyy-MM-dd") })"
+               class="date-item @(d.Date == ngayChon.Date ? "active" : "")">
+                <span class="day-num">@d.Day</span>
+                <span class="day-text">@d.ToString("dd/MM")</span>
+            </a>
+        }
+    </div>
+
+    <!-- 2. Danh sách phim -->
+    <div class="movie-list-container">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var phim in Model)
+            {
+                <div class="movie-item">
+                    <a href="@Url.Action("Details", "Phim", new { id = phim.Id })">
+                        <img src="~/images/@phim.HinhAnh" class="poster-img" alt="@phim.TenPhim"
+                             onerror="this.src='https://via.placeholder.com/150x225?text=Poster'">
+                    </a>
+
+                    <div class="movie-content">
+                        <h3>
+                            <a href="@Url.Action("Details", "Phim", new { id = phim.Id })">@phim.TenPhim</a>
+                        </h3>
+
+                        <div class="movie-meta">
+                            <span class="badge-age">@phim.GioiHanDoTuoi</span>
+                            <span>@phim.QuocGia</span> •
+                            <!-- Xử lý null an toàn cho ThoiLuong -->
+                            <span>@(phim.ThoiLuong.HasValue? phim.ThoiLuong + " phút" : "N/A")</span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            Khởi chiếu: @(phim.NgayKhoiChieu.HasValue? phim.NgayKhoiChieu.Value.ToString("dd/MM/yyyy") : "Đang cập nhật")
+                        </p>
+
+                        <!-- Danh sách giờ chiếu -->
+                        <div class="time-list">
+                            @if (phim.LichChieus != null)
+                            {
+                                foreach (var lc in phim.LichChieus)
+                                {
+                                    <a href="@Url.Action("ChonGhe", "DatVe", new { lichChieuId = lc.Id })" class="time-btn">
+                                        @lc.GioChieu.ToString(@"hh\:mm")
+                                    </a>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center py-5 text-muted">
+                <h4>Không có suất chiếu nào trong ngày này.</h4>
+                <p>Vui lòng chọn ngày khác.</p>
+            </div>
+        }
+    </div>
+</div>

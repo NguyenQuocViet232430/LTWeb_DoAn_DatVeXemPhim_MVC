@@ -1,0 +1,193 @@
+﻿@model Do_An_Cuoi_Mon.Models.Phim
+
+@{
+    ViewData["Title"] = "Cập nhật phim";
+}
+
+@section Styles {
+    <style>
+        .admin-container {
+            background-color: #0f171e;
+            color: #fff;
+            min-height: 800px;
+            padding: 40px 0;
+        }
+
+        .form-card {
+            background-color: #1a2029;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .page-title {
+            color: #f39c12;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 5px solid #f39c12;
+            padding-left: 15px;
+        }
+
+        .form-label {
+            color: #ccc;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            background-color: #0b1116;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 10px;
+        }
+
+            .form-control:focus, .form-select:focus {
+                background-color: #0b1116;
+                color: #fff;
+                border-color: #f39c12;
+                box-shadow: 0 0 0 0.25rem rgba(243, 156, 18, 0.25);
+            }
+
+        .btn-action {
+            padding: 10px 25px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-save {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+        }
+
+            .btn-save:hover {
+                background-color: #d35400;
+                transform: translateY(-2px);
+            }
+
+        .btn-back {
+            background-color: #333;
+            color: #ccc;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+            .btn-back:hover {
+                background-color: #444;
+                color: #fff;
+            }
+
+        .current-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #444;
+        }
+    </style>
+}
+
+<div class="admin-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h2 class="page-title">✏️ Cập nhật thông tin phim</h2>
+
+                <div class="form-card">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data" class="row g-4">
+                        <input type="hidden" asp-for="Id" />
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <div class="col-md-8">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Tên phim <span class="text-danger">*</span></label>
+                                    <input asp-for="TenPhim" class="form-control" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Thể loại</label>
+                                    <input asp-for="TheLoai" class="form-control" />
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Mô tả</label>
+                                    <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Đạo diễn</label>
+                                    <input asp-for="DaoDien" class="form-control" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Diễn viên</label>
+                                    <input asp-for="DienVien" class="form-control" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Thời lượng</label>
+                                    <input asp-for="ThoiLuong" type="number" class="form-control" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Ngày chiếu</label>
+                                    <input asp-for="NgayKhoiChieu" type="date" class="form-control" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Quốc gia</label>
+                                    <input asp-for="QuocGia" class="form-control" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Giới hạn tuổi</label>
+                                    <select asp-for="GioiHanDoTuoi" class="form-select">
+                                        <option value="P">P</option>
+                                        <option value="K">K</option>
+                                        <option value="T13">T13</option>
+                                        <option value="T16">T16</option>
+                                        <option value="T18">T18</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Loại phim</label>
+                                    <select asp-for="LoaiPhim" class="form-select">
+                                        <option value="2D">2D</option>
+                                        <option value="3D">3D</option>
+                                        <option value="IMAX">IMAX</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Trailer URL</label>
+                                    <input asp-for="TrailerURL" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="mb-3 text-center">
+                                <label class="form-label d-block text-start">Poster hiện tại</label>
+                                <img src="~/images/@(string.IsNullOrEmpty(Model.HinhAnh) ? "default.png" : Model.HinhAnh)"
+                                     class="current-poster mb-3"
+                                     onerror="this.src='/images/default.png';" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Thay đổi Poster</label>
+                                <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                            </div>
+
+                            <div class="form-check p-3" style="background: #0b1116; border: 1px solid #444; border-radius: 5px;">
+                                <input type="checkbox" class="form-check-input" id="chkActive" name="TrangThai" value="true" @(Model.TrangThai == true ? "checked" : "") style="margin-left: 0; margin-right: 10px;">
+                                <label class="form-check-label text-white" for="chkActive">Đang công chiếu</label>
+                                <input type="hidden" name="TrangThai" value="false" />
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4 text-end border-top border-secondary pt-3">
+                            <a asp-action="Index" class="btn btn-action btn-back me-2">⬅ Hủy bỏ</a>
+                            <button type="submit" class="btn btn-action btn-save">💾 Cập nhật thay đổi</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

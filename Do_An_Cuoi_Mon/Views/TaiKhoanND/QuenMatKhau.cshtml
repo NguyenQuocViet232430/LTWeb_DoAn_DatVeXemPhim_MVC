@@ -1,0 +1,267 @@
+﻿@{
+    ViewData["Title"] = "Quên mật khẩu";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0b1120, #020617);
+        min-height: 100vh;
+    }
+
+    .forgot-card {
+        background: linear-gradient(180deg, #0b1120, #020617);
+        color: #fff;
+        border-radius: 18px;
+        box-shadow: 0 20px 40px rgba(0,0,0,.5);
+        animation: fadeIn .6s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Input giống login */
+    .input-dark {
+        background: #020617;
+        border: 1px solid #1e293b;
+        color: #fff;
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+        .input-dark::placeholder {
+            color: #64748b;
+        }
+
+        .input-dark:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,.25);
+        }
+
+    /* Toggle password */
+    .toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 38px;
+        cursor: pointer;
+        color: #94a3b8;
+        transition: .2s;
+    }
+
+        .toggle-password:hover {
+            color: #22d3ee;
+        }
+
+    /* Gradient */
+    .text-gradient {
+        background: linear-gradient(90deg, #6366f1, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #6366f1, #22d3ee);
+        color: #fff;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 12px;
+        border: none;
+    }
+
+        .btn-gradient:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+        }
+
+    .error-text {
+        color: #f87171;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    .link-gradient {
+        color: #22d3ee;
+        text-decoration: none;
+    }
+
+        .link-gradient:hover {
+            text-decoration: underline;
+        }
+</style>
+
+<div class="container d-flex align-items-center justify-content-center min-vh-100">
+    <div class="card forgot-card p-4" style="max-width:420px; width:100%;">
+        <h4 class="text-center mb-4 fw-bold text-gradient">
+            <i class="bi bi-shield-lock-fill me-2"></i>Quên mật khẩu
+        </h4>
+
+        <form id="formQuenMK">
+
+            <!-- Email -->
+            <div class="mt-2">
+                <label class="form-label">
+                    <i class="bi bi-envelope me-1"></i>Email
+                </label>
+                <input type="email"
+                       class="form-control input-dark"
+                       name="email"
+                       id="email"
+                       placeholder="example@email.com">
+                <div id="errEmail" class="error-text"></div>
+            </div>
+
+            <!-- Gửi OTP -->
+            <button type="button"
+                    id="btnGuiOTP"
+                    class="btn btn-gradient w-100 mt-3">
+                <span class="btn-text">
+                    <i class="bi bi-send me-1"></i>Gửi mã OTP
+                </span>
+                <span class="spinner-border spinner-border-sm d-none"></span>
+            </button>
+
+            <!-- OTP -->
+            <div class="mt-3">
+                <label class="form-label">
+                    <i class="bi bi-key me-1"></i>Mã OTP
+                </label>
+                <input type="text"
+                       class="form-control input-dark"
+                       name="otp"
+                       id="otp"
+                       placeholder="Nhập mã OTP">
+                <div id="errOTP" class="error-text"></div>
+            </div>
+
+            <!-- Mật khẩu mới -->
+            <div class="mt-3 position-relative">
+                <label class="form-label">
+                    <i class="bi bi-lock me-1"></i>Mật khẩu mới
+                </label>
+                <input type="password"
+                       class="form-control input-dark pe-5"
+                       name="matKhauMoi"
+                       id="matKhauMoi"
+                       placeholder="••••••••">
+
+                <span class="toggle-password" onclick="togglePassword('matKhauMoi', this)">
+                    <i class="bi bi-eye"></i>
+                </span>
+
+                <div id="errMK" class="error-text"></div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+                    class="btn btn-gradient w-100 mt-4"
+                    id="btnXacNhan">
+                <span class="btn-text">
+                    <i class="bi bi-check-circle me-1"></i>Xác nhận
+                </span>
+                <span class="spinner-border spinner-border-sm d-none"></span>
+            </button>
+        </form>
+
+        <div class="text-center mt-4 small">
+            <a href="/?login=true" class="link-gradient">
+                <i class="bi bi-arrow-left"></i> Quay lại đăng nhập
+            </a>
+               
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    function isEmail(email) {
+        return /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(email);
+    }
+
+    // GỬI OTP
+    $("#btnGuiOTP").click(function () {
+        let email = $("#email").val().trim();
+        $("#errEmail").text("");
+
+        if (!isEmail(email)) {
+            $("#errEmail").text("Email không hợp lệ");
+            return;
+        }
+
+        let btn = $(this);
+        btn.prop("disabled", true);
+        btn.find(".btn-text").addClass("d-none");
+        btn.find(".spinner-border").removeClass("d-none");
+
+        $.post("/TaiKhoanND/GuiOTP", { email })
+            .done(res => alert(res.message))
+            .fail(() => alert("Lỗi gửi OTP"))
+            .always(() => {
+                btn.prop("disabled", false);
+                btn.find(".btn-text").removeClass("d-none");
+                btn.find(".spinner-border").addClass("d-none");
+            });
+    });
+
+    // XÁC NHẬN OTP
+    $("#formQuenMK").submit(function (e) {
+        e.preventDefault();
+
+        let otp = $("#otp").val().trim();
+        let mk = $("#matKhauMoi").val().trim();
+
+        $("#errOTP").text("");
+        $("#errMK").text("");
+
+        if (otp.length === 0) {
+            $("#errOTP").text("Vui lòng nhập OTP");
+            return;
+        }
+        if (mk.length < 6) {
+            $("#errMK").text("Mật khẩu ít nhất 6 ký tự");
+            return;
+        }
+
+        let btn = $("#btnXacNhan");
+        btn.prop("disabled", true);
+        btn.find(".btn-text").addClass("d-none");
+        btn.find(".spinner-border").removeClass("d-none");
+
+        $.post("/TaiKhoanND/XacNhanOTP", $(this).serialize())
+            .done(res => {
+                alert(res.message);
+                if (res.success) location.href = "/?login=true";
+            })
+            .fail(() => alert("Lỗi xác nhận OTP"))
+            .always(() => {
+                btn.prop("disabled", false);
+                btn.find(".btn-text").removeClass("d-none");
+                btn.find(".spinner-border").addClass("d-none");
+            });
+    });
+
+    
+    function togglePassword(inputId, el) {
+        const input = document.getElementById(inputId);
+        const icon = el.querySelector("i");
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace("bi-eye", "bi-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.replace("bi-eye-slash", "bi-eye");
+        }
+    }
+</script>

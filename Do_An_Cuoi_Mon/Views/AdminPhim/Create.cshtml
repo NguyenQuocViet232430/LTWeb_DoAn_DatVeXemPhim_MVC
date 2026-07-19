@@ -1,0 +1,244 @@
+﻿@model Do_An_Cuoi_Mon.Models.Phim
+
+@{
+    ViewData["Title"] = "Thêm phim mới";
+}
+
+@section Styles {
+    <style>
+        .admin-container {
+            background-color: #0f171e;
+            color: #fff;
+            min-height: 800px;
+            padding: 40px 0;
+        }
+
+        .form-card {
+            background-color: #1a2029;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .page-title {
+            color: #2ecc71;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 5px solid #2ecc71;
+            padding-left: 15px;
+        }
+
+        .form-label {
+            color: #ccc;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            background-color: #0b1116;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 10px;
+        }
+
+            .form-control:focus, .form-select:focus {
+                background-color: #0b1116;
+                color: #fff;
+                border-color: #2ecc71;
+                box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.25);
+            }
+
+        .btn-action {
+            padding: 10px 25px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-save {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+        }
+
+            .btn-save:hover {
+                background-color: #27ae60;
+                transform: translateY(-2px);
+            }
+
+        .btn-back {
+            background-color: #333;
+            color: #ccc;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+            .btn-back:hover {
+                background-color: #444;
+                color: #fff;
+            }
+    </style>
+}
+
+<div class="admin-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h2 class="page-title">➕ Thêm phim mới</h2>
+
+                <div class="form-card">
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                {
+                                    <li>@error.ErrorMessage</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <form action="@Url.Action("Create", "AdminPhim")"
+                          method="post"
+                          enctype="multipart/form-data"
+                          class="row g-4">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="col-md-6">
+                            <label class="form-label">Tên phim <span class="text-danger">*</span></label>
+                            <input name="TenPhim"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Nhập tên phim..."
+                                   required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Thể loại</label>
+                            <input name="TheLoai"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Hành động, Hài,..." />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Mô tả nội dung</label>
+                            <textarea name="MoTa"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Tóm tắt nội dung phim..."></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Đạo diễn</label>
+                            <input name="DaoDien"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Tên đạo diễn..." />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Diễn viên</label>
+                            <input name="DienVien"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Danh sách diễn viên..." />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Thời lượng (phút)</label>
+                            <input name="ThoiLuong"
+                                   type="number"
+                                   class="form-control"
+                                   value="90"
+                                   min="1" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Ngày khởi chiếu</label>
+                            <input name="NgayKhoiChieu"
+                                   type="date"
+                                   class="form-control" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Quốc gia</label>
+                            <input name="QuocGia"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Việt Nam"
+                                   value="Việt Nam" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Trailer URL (Youtube)</label>
+                            <input name="TrailerURL"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="https://youtube.com/..." />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Giới hạn tuổi</label>
+                            <select name="GioiHanDoTuoi" class="form-select">
+                                <option value="P" selected>P - Mọi lứa tuổi</option>
+                                <option value="K">K - Dưới 13 có người lớn</option>
+                                <option value="T13">T13 - Cấm dưới 13</option>
+                                <option value="T16">T16 - Cấm dưới 16</option>
+                                <option value="T18">T18 - Cấm dưới 18</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Loại phim</label>
+                            <select name="LoaiPhim" class="form-select">
+                                <option value="2D" selected>2D</option>
+                                <option value="3D">3D</option>
+                                <option value="IMAX">IMAX</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-8">
+                            <label class="form-label">Ảnh poster</label>
+                            <input type="file"
+                                   name="imageFile"
+                                   class="form-control"
+                                   accept="image/png,image/jpeg,image/jpg,image/webp" />
+                            <small class="text-muted">Định dạng: JPG, PNG, WEBP. Kích thước tối đa: 5MB</small>
+                        </div>
+
+                        <div class="col-md-4 d-flex align-items-end">
+                            <div class="form-check p-3 w-100"
+                                 style="background: #0b1116; border: 1px solid #444; border-radius: 5px;">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="TrangThai"
+                                       id="chkActive"
+                                       value="true"
+                                       checked>
+                                <label class="form-check-label text-white" for="chkActive">
+                                    Đang chiếu ngay
+                                </label>
+                                <input type="hidden" name="TrangThai" value="false" />
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4 text-end border-top border-secondary pt-3">
+                            <a asp-action="Index" class="btn btn-action btn-back me-2">
+                                ⬅ Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-action btn-save">
+                                💾 Thêm phim
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

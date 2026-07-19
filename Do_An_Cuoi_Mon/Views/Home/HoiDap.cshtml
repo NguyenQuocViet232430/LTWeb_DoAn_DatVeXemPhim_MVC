@@ -1,0 +1,327 @@
+﻿@{
+    ViewData["Title"] = "Hỏi đáp";
+}
+
+@section Styles {
+    <style>
+        /* Container chung */
+        .faq-page {
+            background-color: #0f171e; /* Nền tối đồng bộ */
+            min-height: 800px;
+            padding: 50px 0 80px;
+            color: #fff;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* FAQ Styles */
+        .faq-section {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: #1a2029; /* Màu nền box câu hỏi */
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .faq-question {
+            background-color: #252e3a;
+            padding: 15px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #e0e0e0;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+            .faq-question:hover {
+                background-color: #e71a0f; /* Hover màu đỏ thương hiệu */
+                color: #fff;
+            }
+
+        .faq-arrow {
+            transition: transform 0.3s ease;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .faq-question:hover .faq-arrow {
+            color: #fff;
+        }
+
+        .faq-arrow.rotate {
+            transform: rotate(180deg);
+        }
+
+        /* Hiệu ứng mở rộng */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #151a21;
+        }
+
+            .faq-answer.active {
+                /* Max-height đủ lớn để chứa nội dung */
+                max-height: 2000px;
+                border-top: 1px solid #333;
+            }
+
+        .faq-content {
+            padding: 25px;
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 15px;
+            text-align: justify;
+        }
+
+            .faq-content p {
+                margin-bottom: 10px;
+            }
+
+            .faq-content strong {
+                color: #fff;
+                font-weight: bold;
+            }
+    </style>
+}
+
+<div class="faq-page">
+    <div class="container">
+        <div class="text-center">
+            <h1 class="page-title">Câu hỏi thường gặp</h1>
+        </div>
+
+        <div class="faq-section">
+            <!-- Câu 1 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ('faq1')">
+                    <span>Làm sao để mua vé online?</span>
+                    <span class="faq-arrow" id="arrow1"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" id="faq1">
+                    <div class="faq-content">
+                        <p><strong>Có 3 cách mua vé online:</strong></p>
+                        <p>Để mua vé online, bạn cần có tài khoản, đăng ký thành viên bằng máy tính cá nhân trên website https://chieuphimquocgia.com.vn/. Xin lưu ý hệ thống sẽ ngừng bán vé online 30 phút trước suất chiếu.</p>
+
+                        <p><strong>* Cách 1: Mua vé qua app NCC</strong></p>
+                        <p><strong>* Cách 2: Mua vé online trên website:</strong></p>
+                        <p>- Bước 1: Đăng nhập với tài khoản đã được đăng ký, click vào phần Mua vé online ở góc phải trang website: https://chieuphimquocgia.com.vn/</p>
+                        <p>- Bước 2: Chọn phim, suất chiếu, số lượng ghế rồi click vào Thanh toán.</p>
+                        <p>- Bước 3: Xác nhận hình thức thanh toán bằng cổng Vnpay hoặc Payoo, sau đó lựa chọn phương thức thanh toán và nhập thông tin thẻ. Lưu ý: bạn có 5 phút để giữ ghế đến khi hoàn tất giao dịch, nếu vé không được mua sau 5 phút, NCC sẽ hủy giữ ghế để bảo đảm quyền lợi cho tất cả khách hàng.</p>
+                        <p>- Bước 4: Sau khi hoàn tất thanh toán, màn hình cuối cùng sẽ hiện lên thông tin mã code đặt vé, đồng thời bạn cũng nhận được tin nhắn gửi vào điện thoại (Sms) / Hộp thư điện tử (Email) xác nhận đặt vé thành công. Vui lòng trình mã code đặt vé cho nhân viên tại Quầy thông tin để lấy vé xem phim.</p>
+                        <p>* Vnpay và Payoo là đối tác thanh toán liên kết với NCC và chấp nhận tất cả các loại thẻ Quốc tế và của các ngân hàng đối tác của Vnpay và Payoo.</p>
+
+                        <p><strong>* Cách 3: Mua vé online qua app của các ngân hàng:</strong></p>
+                        <p>Mua vé online qua app của các ngân hàng (<strong>VCB - Mobile Banking, VCBPay, BIDV Smartbanking, Vietinbank IPay Mobile, Agribank E - Mobile Banking, IVB Mobile Banking, ABbank Mobile, Eximbank Mobile Banking, Nam A Bank Mobile Banking, NCB Smart, Mbbank, Pvcombank, Seabank, Vietbank</strong>):</p>
+                        <p>- Bước 1: Đăng nhập vào app ngân hàng, click vào phần Dịch vụ và sau đó click vào Vé xem phim, chọn Trung tâm Chiếu phim Quốc gia (Tùy giao diện của các app).</p>
+                        <p>- Bước 2: Chọn phim, suất chiếu, số lượng ghế rồi click vào Thanh toán.</p>
+                        <p>- Bước 3: Sau khi hoàn tất thanh toán, màn hình cuối cùng sẽ hiện lên thông tin mã code đặt vé, đồng thời bạn cũng nhận được tin nhắn gửi vào điện thoại (Sms) / Hòm thư điện tử (Email) xác nhận đặt vé thành công. Vui lòng trình mã code đặt vé cho nhân viên tại Quầy thông tin để lấy vé xem phim.</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 2 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ('faq2')">
+                    <span>Xem phim tại NCC cần tuân thủ các quy định nào?</span>
+                    <span class="faq-arrow" id="arrow2"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" id="faq2">
+                    <div class="faq-content">
+                        <p>- Không vào muộn quá 20 phút.</p>
+                        <p>- Không quay phim, chụp ảnh trong phòng chiếu.</p>
+                        <p>- Tắt chuông điện thoại, không sử dụng điện thoại khi xem phim.</p>
+                        <p>- Không hút thuốc.</p>
+                        <p>- Không gây ảnh hưởng đến khán giả xung quanh.</p>
+                        <p>- Không ăn kẹo cao su.</p>
+                        <p>- Không mang thú nuôi.</p>
+                        <p>- Bảo quản tài sản cá nhân cẩn thận.</p>
+                        <p>- Trang phục lịch sự.</p>
+                        <p>- Không mang đồ ăn uống từ bên ngoài vào rạp.</p>
+                        <p>- Chỉ mang bắp và nước vào phòng chiếu.</p>
+                        <p>- Khán giả ưu tiên xuất trình giấy tờ theo quy định.</p>
+                        <p>- Không bán vé cho trẻ em dưới 13 tuổi đối với các suất chiếu phim kết thúc sau 22h00 và không bán vé cho trẻ em dưới 16 tuổi đối với các suất chiếu phim kết thúc sau 23h00.</p>
+                        <p>- Khán giả nghiêm túc thực hiện xem phim đúng độ tuổi theo phân loại phim: P, K, T13, T16, T18, C. (Trường hợp vi phạm sẽ xử phạt theo Quy định tại Nghị định 128/2022/NĐ-CP ngày 30/12/2022).</p>
+                        <p>- Căn cứ Thông tư số 05/2023/TT-BVHTTDL ngày 05/04/2023 của Bộ Văn hóa, Thể thao và Du lịch có hiệu lực thi hành từ ngày 20/05/2023, Tiêu chí phân loại phim theo lứa tuổi được quy định như sau:</p>
+                        <p>1. P: Phim được phép phổ biến đến người xem ở mọi độ tuổi;</p>
+                        <p>2. K: Phim được phổ biến đến người xem dưới 13 tuổi với điều kiện xem cùng cha, mẹ hoặc người giám hộ;</p>
+                        <p>3. T13 (13+): Phim được phổ biến đến người xem từ đủ 13 tuổi trở lên;</p>
+                        <p>4. T16 (16+): Phim được phổ biến đến người xem từ đủ 16 tuổi trở lên;</p>
+                        <p>5. T18 (18+): Phim được phổ biến đến người xem từ đủ 18 tuổi trở lên;</p>
+                        <p>6. C: Phim không được phép phổ biến.</p>
+                        <p>Khách hàng vui lòng chứng thực được độ tuổi phù hợp với phim được phân loại như trên. NCC có quyền từ chối việc bán vé hoặc vào phòng chiếu nếu khách hàng không tuân thủ đúng theo quy định.</p>
+                        <p><strong>Lưu ý:</strong></p>
+                        <p>- Khán giả xem phim P, K, T13, T16, T18, C vui lòng mang theo giấy tờ tùy thân hoặc hình ảnh của giấy tờ tùy thân có ảnh nhận diện và ngày tháng năm sinh để đảm bảo việc tuân thủ theo quy định.</p>
+                        <p>- Ban Quản Lý Rạp có quyền kiểm tra và từ chối khách hàng nếu không đúng quy định về độ tuổi.</p>
+                        <p>- Về tài liệu xác minh: NCC có quyền yêu cầu khách hàng.</p>
+                        <p>- Xuất trình giấy tờ tùy thân có ảnh hoặc tài liệu liên quan chứng minh chính xác thông tin hoặc tình trạng của khách hàng (vd: Giấy khai sinh, CCCD, thẻ học sinh,…).</p>
+                        <p><strong>Về hình thức chế tài:</strong></p>
+                        <p>Phạt tiền từ 60.000.000 đồng đến 80.000.000 đồng đối với hành vi không đảm bảo người xem phim đúng độ tuổi theo phân loại phim.</p>
+                        <p>Phạt tiền từ 40.000.000 đồng đến 60.000.000 đồng đối với hành vi không đảm bảo khung giờ chiếu phim cho trẻ em quy định.</p>
+                        <p>Ban Quản Lý Rạp có quyền từ chối không cho Quý Khán giả vào rạp nếu vi phạm.</p>
+                        <p>Chúng tôi có camera an ninh trong rạp.</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 3 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ('faq3')">
+                    <span>Khi nào thì áp dụng giá vé ngày Lễ, Tết?</span>
+                    <span class="faq-arrow" id="arrow3"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" id="faq3">
+                    <div class="faq-content">
+                        <p>Giá vé ngày Lễ, Tết được áp dụng vào các ngày nghỉ Lễ theo quy định của nhà nước (30/4, 1/5, 2/9, Tết Nguyên Đán...) và các ngày đặc biệt như 14/2, 8/3, 24/12.</p>
+                        <p>Vào các ngày này, các chương trình khuyến mãi giảm giá vé thông thường (như U22, Thứ 2 vui vẻ) sẽ <strong>không được áp dụng</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 4 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ('faq4')">
+                    <span>Vé đã thanh toán có thể hủy hoặc đổi không?</span>
+                    <span class="faq-arrow" id="arrow4"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" id="faq4">
+                    <div class="faq-content">
+                        <p>Theo quy định, vé đã mua thành công (online hoặc tại quầy) <strong>không được hoàn trả hoặc đổi sang suất chiếu khác</strong>.</p>
+                        <p>Vui lòng kiểm tra kỹ thông tin Phim, Rạp, Ngày giờ chiếu trước khi xác nhận thanh toán.</p>
+                        <p>Trường hợp lỗi trừ tiền nhưng không có mã vé, vui lòng liên hệ hotline: 024.35141791 để được hỗ trợ.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 5 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ('faq5')">
+                    <span>Liên hệ thuê phòng hội nghị, tổ chức sự kiện với ai?</span>
+                    <span class="faq-arrow" id="arrow5"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" id="faq5">
+                    <div class="faq-content">
+                        <p>Quý khách có nhu cầu thuê phòng chiếu, tổ chức sự kiện, quảng cáo xin vui lòng liên hệ:</p>
+                        <p><strong>Phòng Dịch vụ - Truyền thông</strong></p>
+                        <p>Điện thoại: 024.3514 2856</p>
+                        <p>Email: pdichvuncc@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 6 -->
+            <div class="faq-item mb-3">
+                <div class="faq-question" onclick="toggleFAQ('faq6')">
+                    <span>Phòng chiếu có màn ảnh lớn nhất Việt Nam là phòng số mấy?</span>
+                    <span class="faq-arrow" id="arrow6">▼</span>
+                </div>
+                <div class="faq-answer" id="faq6">
+                    <div class="faq-content">
+                        <p>Thông tin về phòng chiếu có màn ảnh lớn nhất sẽ được cập nhật tại đây.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 7 -->
+            <div class="faq-item mb-3">
+                <div class="faq-question" onclick="toggleFAQ('faq7')">
+                    <span>Có các hình thức bán vé nào?</span>
+                    <span class="faq-arrow" id="arrow7">▼</span>
+                </div>
+                <div class="faq-answer" id="faq7">
+                    <div class="faq-content">
+                        <p>Thông tin về các hình thức bán vé sẽ được cập nhật tại đây.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 8 -->
+            <div class="faq-item mb-3">
+                <div class="faq-question" onclick="toggleFAQ('faq8')">
+                    <span>Khi nào phải áp dụng giá vé ngày Lễ, Tết</span>
+                    <span class="faq-arrow" id="arrow8">▼</span>
+                </div>
+                <div class="faq-answer" id="faq8">
+                    <div class="faq-content">
+                        <p>Thông tin về giá vé ngày Lễ, Tết sẽ được cập nhật tại đây.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 9 -->
+            <div class="faq-item mb-3">
+                <div class="faq-question" onclick="toggleFAQ('faq9')">
+                    <span>Chính sách giá vé cho các đối tượng khán giả như thế nào?</span>
+                    <span class="faq-arrow" id="arrow9">▼</span>
+                </div>
+                <div class="faq-answer" id="faq9">
+                    <div class="faq-content">
+                        <p>Thông tin về chính sách giá vé cho các đối tượng khán giả sẽ được cập nhật tại đây.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 10 -->
+            <div class="faq-item mb-3">
+                <div class="faq-question" onclick="toggleFAQ('faq10')">
+                    <span>Có những ưu đãi giá vé nào tại Trung tâm Chiếu phim Quốc gia?</span>
+                    <span class="faq-arrow" id="arrow10">▼</span>
+                </div>
+                <div class="faq-answer" id="faq10">
+                    <div class="faq-content">
+                        <p>Thông tin về các ưu đãi giá vé sẽ được cập nhật tại đây.</p>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleFAQ(faqId) {
+            const faqAnswer = document.getElementById(faqId);
+            const arrowId = 'arrow' + faqId.replace('faq', '');
+            const arrow = document.getElementById(arrowId);
+
+            // Kiểm tra trạng thái hiện tại
+            const isOpening = !faqAnswer.classList.contains('active');
+
+            // Đóng tất cả các câu khác lại (Accordion effect)
+            const allAnswers = document.querySelectorAll('.faq-answer');
+            const allArrows = document.querySelectorAll('.faq-arrow');
+
+            allAnswers.forEach(item => item.classList.remove('active'));
+            allArrows.forEach(item => item.classList.remove('rotate'));
+
+            // Nếu đang mở thì đóng lại, nếu đang đóng thì mở ra
+            if (isOpening) {
+                faqAnswer.classList.add('active');
+                arrow.classList.add('rotate');
+            }
+        }
+    </script>
+}

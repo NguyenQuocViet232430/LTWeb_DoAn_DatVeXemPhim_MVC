@@ -1,0 +1,186 @@
+﻿@model Do_An_Cuoi_Mon.Models.Phim
+@{
+    ViewData["Title"] = Model.TenPhim;
+    var lichChieu = ViewBag.LichChieu as List<Do_An_Cuoi_Mon.Models.LichChieu>;
+
+    // XỬ LÝ LINK TRAILER EMBED (FIX 404)
+    string trailerEmbed = null;
+    if (!string.IsNullOrEmpty(Model.TrailerURL))
+    {
+        if (Model.TrailerURL.Contains("watch?v="))
+        {
+            trailerEmbed = Model.TrailerURL.Replace("watch?v=", "embed/");
+        }
+        else if (Model.TrailerURL.Contains("youtu.be/"))
+        {
+            trailerEmbed = Model.TrailerURL.Replace("youtu.be/", "www.youtube.com/embed/");
+        }
+        else
+        {
+            trailerEmbed = Model.TrailerURL;
+        }
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Chi_Tiet_Phim.css" />
+}
+
+<style>
+    .movie-banner {
+        background-size: cover;
+        background-position: center;
+    }
+
+    .modal-content {
+        border-radius: 12px;
+    }
+</style>
+
+<!-- BANNER -->
+<div class="movie-banner" style="background-image:url('/images/@Model.HinhAnh'); padding:50px 0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-3">
+                <img src="~/images/@Model.HinhAnh"
+                     class="img-fluid border border-light"
+                     alt="@Model.TenPhim" />
+            </div>
+
+            <div class="col-md-9 text-white">
+                <h2 class="fw-bold">
+                    @Model.TenPhim
+                    <span class="badge bg-danger">@Model.GioiHanDoTuoi</span>
+                </h2>
+
+                <p class="mb-1">
+                    @Model.TheLoai | @Model.QuocGia | @Model.ThoiLuong phút
+                </p>
+
+                <p><strong>Đạo diễn:</strong> @Model.DaoDien</p>
+                <p><strong>Diễn viên:</strong> @Model.DienVien</p>
+                <p>
+                    <strong>Khởi chiếu:</strong>
+                    @(Model.NgayKhoiChieu?.ToString("dd/MM/yyyy") ?? "Đang cập nhật")
+                </p>
+
+                <p class="mt-3">@Model.MoTa</p>
+
+                <div class="mt-4">
+                    <button class="btn btn-warning fw-bold text-dark"
+                            data-bs-toggle="modal"
+                            data-bs-target="#trailerModal">
+                        ▶ Xem Trailer
+                    </button>
+
+                    <a href="#lich-chieu"
+                       class="btn btn-danger fw-bold ms-2">
+                        Mua vé ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- LỊCH CHIẾU -->
+<div id="lich-chieu" class="container mt-5">
+    <h3 class="text-white border-bottom pb-2 mb-3">Lịch chiếu</h3>
+
+    @if (lichChieu != null && lichChieu.Any())
+    {
+        var dates = lichChieu.Select(x => x.NgayChieu)
+        .Distinct()
+        .OrderBy(x => x)
+        .ToList();
+
+        <div class="mb-3">
+            @foreach (var d in dates)
+            {
+                <button class="btn btn-outline-light me-2 date-btn @(d == dates.First() ? "active bg-light text-dark" : "")"
+                        onclick="showShowtimes(this, '@d.ToString("yyyyMMdd")')">
+                    <div class="fw-bold">@d.Day</div>
+                    <small>@d.DayOfWeek</small>
+                </button>
+            }
+        </div>
+
+        <div>
+            @foreach (var item in lichChieu)
+            {
+                <a href="@Url.Action("ChonGhe","DatVe",new{lichChieuId=item.Id})"
+                   class="btn btn-light m-2 showtime-item"
+                   data-date="@item.NgayChieu.ToString("yyyyMMdd")"
+                   style="display:@(item.NgayChieu == dates.First() ? "inline-block":"none")">
+                    @item.GioChieu.ToString(@"hh\:mm")
+                </a>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-white">Chưa có lịch chiếu cho phim này.</p>
+    }
+</div>
+
+<!-- MODAL TRAILER -->
+<div class="modal fade" id="trailerModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark">
+
+            <div class="modal-header border-0">
+                <h5 class="modal-title text-white">
+                    Trailer - @Model.TenPhim
+                </h5>
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body p-0">
+                @if (!string.IsNullOrEmpty(trailerEmbed))
+                {
+                    <div class="ratio ratio-16x9">
+                        <iframe src="@trailerEmbed"
+                                allowfullscreen
+                                allow="autoplay; encrypted-media">
+                        </iframe>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center text-white p-5">
+                        <h5>Trailer đang cập nhật 🎬</h5>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showShowtimes(btn, dateStr) {
+            document.querySelectorAll('.showtime-item')
+                .forEach(x => x.style.display = 'none');
+
+            document.querySelectorAll('.showtime-item[data-date="' + dateStr + '"]')
+                .forEach(x => x.style.display = 'inline-block');
+
+            document.querySelectorAll('.date-btn')
+                .forEach(x => x.classList.remove('active', 'bg-light', 'text-dark'));
+
+            btn.classList.add('active', 'bg-light', 'text-dark');
+        }
+
+        // Reset video khi đóng modal
+        document.getElementById('trailerModal')
+            .addEventListener('hidden.bs.modal', function () {
+                let iframe = this.querySelector('iframe');
+                if (iframe) {
+                    let src = iframe.src;
+                    iframe.src = src;
+                }
+            });
+    </script>
+}

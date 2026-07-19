@@ -1,0 +1,147 @@
+﻿@model IEnumerable<Do_An_Cuoi_Mon.Models.KhuyenMai>
+@{
+    ViewData["Title"] = "Khuyến mãi";
+}
+
+@section Styles {
+    <style>
+        .promo-page {
+            background-color: #0f171e;
+            padding: 50px 0;
+            min-height: 800px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* Card Styles */
+        .card-news {
+            background: #1a2029;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            height: 100%; /* Để các card cao bằng nhau */
+            display: flex;
+            flex-direction: column;
+        }
+
+            .card-news:hover {
+                transform: translateY(-5px);
+                border-color: #e71a0f;
+                box-shadow: 0 5px 15px rgba(231, 26, 15, 0.2);
+            }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-news img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card-news:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-date {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+            .news-date i {
+                color: #e71a0f;
+                margin-right: 5px;
+            }
+
+        .news-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4;
+            /* Giới hạn 2 dòng */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .card-news:hover .news-title {
+            color: #e71a0f;
+        }
+
+        .btn-detail {
+            margin-top: auto; /* Đẩy nút xuống đáy */
+            color: #e71a0f;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    </style>
+}
+
+<div class="promo-page">
+    <div class="container">
+        <div class="text-center">
+            <h1 class="page-title">Khuyến Mãi & Ưu Đãi</h1>
+        </div>
+
+        <div class="row">
+            @if (Model != null && Model.Count() > 0)
+            {
+                foreach (var item in Model)
+                {
+                    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                        <a href="@Url.Action("Details", "KhuyenMai", new { id = item.Id })" class="text-decoration-none">
+                            <div class="card-news">
+                                <div class="card-img-wrapper">
+                                    <!-- SỬA LỖI Ở ĐÂY: Thêm đường dẫn thư mục ảnh -->
+                                    <!-- Kiểm tra xem ảnh có null không để tránh lỗi -->
+                                    <img src="~/images/@(string.IsNullOrEmpty(item.HinhAnh) ? "default.jpg" : item.HinhAnh)" alt="@item.TieuDe" />
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="news-date">
+                                        <i class="far fa-calendar-alt"></i>
+                                        @(item.NgayDang.HasValue? item.NgayDang.Value.ToString("dd/MM/yyyy") : "Mới cập nhật")
+                                    </div>
+                                    <div class="news-title">@item.TieuDe</div>
+                                    <div class="btn-detail">Xem chi tiết <i class="fas fa-arrow-right ml-1"></i></div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center text-muted">
+                    <p>Hiện chưa có chương trình khuyến mãi nào.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
